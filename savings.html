@@ -481,70 +481,47 @@
 
     <script>
 
-'use strict';
+        
+const PAYMENT_API =
+    'https://payhero-callback-setup.onrender.com';
 
-// ========================================
-// USER INFORMATION
-// ========================================
+// Keep your existing credential in a protected backend
+// configuration rather than publishing it in frontend code.
+const BROWSER_API_TOKEN = 'YOUR_EXISTING_B4A_BACKEND_KEY';
 
-const name = localStorage.getItem("name") || "Customer";
-const fname = name.split(' ')[0];
-const youphone = localStorage.getItem("phone") || "";
+async function backendRequest(path, options = {}) {
 
-document.getElementById("usernames").textContent = fname + ", ";
+    const headers = {
+        ...(options.headers || {}),
+        'X-API-Key': BROWSER_API_TOKEN
+    };
 
-// ========================================
-// IMARISHA PAYHERO BACKEND
-// ========================================
+    const response = await fetch(PAYMENT_API + path, {
+        ...options,
+        headers
+    });
 
-// This is your working Imarisha backend.
-// PayHero credentials and API secrets must remain
-// on the backend, never exposed in browser JavaScript.
+    const raw = await response.text();
 
-const PAYMENT_API = 'https://payhero-callback-setup.onrender.com';
+    let data;
 
-const plans = [
-    {savings: 100, limit: 3000},
-    {savings: 165, limit: 5000},
-    {savings: 215, limit: 7000},
-    {savings: 275, limit: 10000},
-    {savings: 325, limit: 15000},
-    {savings: 945, limit: 29000},
-    {savings: 1475, limit: 41000},
-    {savings: 2050, limit: 55000}
-];
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        throw new Error(
+            'Unexpected server response: HTTP ' + response.status
+        );
+    }
 
-// ========================================
-// ELEMENT REFERENCES
-// ========================================
+    if (!response.ok) {
+        throw new Error(
+            data.message ||
+            data.error ||
+            'HTTP ' + response.status
+        );
+    }
 
-const savingsOptions = document.getElementById('savingsOptions');
-const resultLabel = document.getElementById('resultLabel');
-const proceedBtn = document.getElementById('proceedBtn');
-
-const paymentModal = document.getElementById('paymentModal');
-const mpesaPhoneInput = document.getElementById('mpesaPhone');
-
-const payBtn = document.getElementById('payBtn');
-const cancelBtn = document.getElementById('cancelBtn');
-const retryBtn = document.getElementById('retryBtn');
-const backBtn = document.getElementById('backBtn');
-
-const paymentForm = document.getElementById('paymentForm');
-const processingState = document.getElementById('processingState');
-const failedState = document.getElementById('failedState');
-
-let selectedOption = null;
-let busy = false;
-let paymentReference = null;
-let polling = false;
-
-// ========================================
-// PHONE NUMBER
-// ========================================
-
-if (youphone) {
-    mpesaPhoneInput.value = youphone;
+    return data;
 }
 
 function normalizePhone(value) {
@@ -560,539 +537,134 @@ function normalizePhone(value) {
     }
 
     if (!/^[17]\d{8}$/.test(phone)) {
-        throw new Error(
-            'Please enter a valid Kenyan M-Pesa number.'
-        );
+        throw new Error('Enter a valid Kenyan M-Pesa number.');
     }
 
     return '0' + phone;
 }
 
-// ========================================
-// GENERATE SAVINGS OPTIONS
-// ========================================
-
-plans.forEach(plan => {
-
-    const option = document.createElement('label');
-
-    option.className = 'radio-option';
-
-    option.innerHTML = `
-        <input type="radio" name="savings"
-        value="${plan.savings}">
-
-        <div class="savings-amount">
-            Ksh ${plan.savings.toLocaleString()}
-        </div>
-
-        <div class="loan-limit">
-            Indicative loan limit: Ksh ${plan.limit.toLocaleString()}
-        </div>
-    `;
-
-    savingsOptions.appendChild(option);
-});
-
-// ========================================
-// PLAN SELECTION
-// ========================================
-
-document.querySelectorAll('input[name="savings"]')
-.forEach(input => {
-
-    input.addEventListener('change', event => {
-
-        document.querySelectorAll('.radio-option')
-        .forEach(option => {
-            option.classList.remove('selected');
-        });
-
-        event.target.closest('.radio-option')
-        .classList.add('selected');
-
-        selectedOption = plans.find(
-            plan => plan.savings === Number(event.target.value)
-        );
-
-        resultLabel.style.display = 'none';
-        resultLabel.classList.remove('error');
-
-        proceedBtn.disabled = !selectedOption;
-
-    });
-
-});
-
-// ========================================
-// PROCEED TO PAYMENT
-// ========================================
-
-proceedBtn.addEventListener('click', () => {
-
-    if (!selectedOption || busy) return;
-
-    document.getElementById('modalSavings').innerHTML =
-        `<strong>Ksh ${selectedOption.savings.toLocaleString()}</strong>`;
-
-    document.getElementById('modalLimit').innerHTML =
-        `<strong>Ksh ${selectedOption.limit.toLocaleString()}</strong>`;
-
-    document.getElementById('modalAmount').innerHTML =
-        `<strong>Ksh ${selectedOption.savings.toLocaleString()}</strong>`;
-
-    paymentForm.style.display = 'block';
-    processingState.style.display = 'none';
-    failedState.style.display = 'none';
-
-    paymentModal.classList.add('show');
-
-});
-
-// ========================================
-// CANCEL PAYMENT
-// ========================================
-
-cancelBtn.addEventListener('click', () => {
-
-    if (busy) return;
-
-    paymentModal.classList.remove('show');
-
-});
-
-// ========================================
-// BACKEND REQUEST FUNCTION
-// ========================================
-
-async function backendRequest(path, options = {}) {
-
-    const response = await fetch(
-        PAYMENT_API + path,
-        {
-            ...options,
-            headers: {
-                ...(options.headers || {})
-            }
-        }
-    );
-
-    const raw = await response.text();
-
-    let data;
-
-    try {
-        data = JSON.parse(raw);
-    } catch {
-        throw new Error(
-            'Unexpected backend response. HTTP ' + response.status
-        );
-    }
-
-    if (!response.ok) {
-        throw new Error(
-            data.message ||
-            data.error ||
-            'Backend request failed.'
-        );
-    }
-
-    return data;
-}
-
-// ========================================
-// PAYMENT BUTTON LOCK
-// ========================================
-
-function lockPayment(value) {
-
-    busy = value;
-
-    payBtn.disabled = value;
-    cancelBtn.disabled = value;
-
-    payBtn.textContent = value
-        ? 'Processing...'
-        : 'Pay with M-Pesa';
-
-}
-
-// ========================================
-// PAYMENT PROCESSING DISPLAY
-// ========================================
-
-function showProcessing() {
-
-    paymentForm.style.display = 'none';
-    processingState.style.display = 'block';
-    failedState.style.display = 'none';
-
-}
-
-function showPaymentFailed(reason) {
-
-    paymentForm.style.display = 'none';
-    processingState.style.display = 'none';
-    failedState.style.display = 'block';
-
-    document.getElementById('failureReason').textContent = reason;
-
-}
-
-// ========================================
-// SAVE PAYMENT DETAILS
-// ========================================
-
-function savePaymentSuccess(reference, paidAmount) {
-
-    const paymentRecord = {
-
-        name: name,
-
-        phone: mpesaPhoneInput.value,
-
-        savingsAmount: selectedOption.savings,
-
-        loanLimit: selectedOption.limit,
-
-        paymentStatus: 'success',
-
-        paymentReference: reference,
-
-        paymentAmount: Number(paidAmount || selectedOption.savings),
-
-        paymentDate: new Date().toISOString()
-
-    };
-
-    // Save application information.
-
-    localStorage.setItem(
-        'limit',
-        selectedOption.limit
-    );
-
-    localStorage.setItem(
-        'savings',
-        selectedOption.savings
-    );
-
-    localStorage.setItem(
-        'payment_status',
-        'success'
-    );
-
-    localStorage.setItem(
-        'payment_date',
-        paymentRecord.paymentDate
-    );
-
-    localStorage.setItem(
-        'payment_reference',
-        reference
-    );
-
-    localStorage.setItem(
-        'nyota_application',
-        JSON.stringify(paymentRecord)
-    );
-
-    localStorage.setItem(
-        'IMARISHA BRANCH_application',
-        JSON.stringify(paymentRecord)
-    );
-
-    // Redirect only after confirmed payment.
-
-    paymentModal.classList.remove('show');
-
-    window.location.replace('upplication-details.html');
-
-}
-
-// ========================================
-// VERIFY PAYMENT STATUS
-// ========================================
-
-async function verifyPayment(reference) {
-
-    if (polling) return;
-
-    polling = true;
-
-    try {
-
-        for (let attempt = 1; attempt <= 40; attempt++) {
-
-            await new Promise(resolve => {
-                setTimeout(resolve, 3000);
-            });
-
-            let data;
-
-            try {
-
-                data = await backendRequest(
-                    '/status/' + encodeURIComponent(reference)
-                );
-
-            } catch (error) {
-
-                console.error('Status check error:', error);
-
-                document.getElementById('failureReason').textContent =
-                    'Payment confirmation is temporarily unavailable. ' +
-                    'Do not make another payment. Reference: ' + reference;
-
-                continue;
-
-            }
-
-            const state = String(
-                data.state || data.status || 'PENDING'
-            ).toUpperCase();
-
-            console.log('PayHero payment status:', data);
-
-            // SUCCESSFUL PAYMENT
-
-            if (
-                state === 'COMPLETED' ||
-                state === 'SUCCESS' ||
-                state === 'SUCCESSFUL'
-            ) {
-
-                polling = false;
-
-                savePaymentSuccess(
-                    reference,
-                    data.amount
-                );
-
-                return;
-
-            }
-
-            // FAILED PAYMENT
-
-            if (
-                state === 'FAILED' ||
-                state === 'CANCELLED' ||
-                state === 'REJECTED'
-            ) {
-
-                polling = false;
-
-                showPaymentFailed(
-                    data.message ||
-                    data.reason ||
-                    'Payment failed or was cancelled. Please try again.'
-                );
-
-                return;
-
-            }
-
-            // PENDING PAYMENT
-
-            console.log(
-                'Payment still pending. Attempt:',
-                attempt
-            );
-
-        }
-
-        polling = false;
-
-        showPaymentFailed(
-            'Payment confirmation timed out. ' +
-            'Check your M-Pesa messages before attempting another payment. ' +
-            'Reference: ' + reference
-        );
-
-    } finally {
-
-        polling = false;
-
-    }
-
-}
-
-// ========================================
-// INITIATE IMARISHA PAYHERO STK PUSH
-// ========================================
-
-payBtn.addEventListener('click', async () => {
+async function initiatePayment() {
 
     if (busy || !selectedOption) return;
 
     let phone;
 
     try {
-
         phone = normalizePhone(mpesaPhoneInput.value);
-
     } catch (error) {
-
         alert(error.message);
-
         return;
-
     }
 
     lockPayment(true);
-
     showProcessing();
 
     try {
 
-        // Use the registered customer phone as UID
-        // when available.
-
         let uid = phone;
 
         if (youphone) {
-
             try {
                 uid = normalizePhone(youphone);
             } catch {
                 uid = phone;
             }
-
         }
 
-        // REQUEST STK PUSH THROUGH IMARISHA BACKEND
+        const data = await backendRequest('/pay', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                uid: uid,
+                phone: phone,
+                amount: selectedOption.savings
+            })
+        });
 
-        const response = await backendRequest(
-            '/pay',
-            {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                body: JSON.stringify({
-
-                    uid: uid,
-
-                    phone: phone,
-
-                    amount: selectedOption.savings
-
-                })
-
-            }
-        );
-
-        console.log('PayHero initiation response:', response);
-
-        if (!response.success || !response.reference) {
-
+        if (!data.success || !data.reference) {
             throw new Error(
-                response.message ||
-                'PayHero could not initiate the payment.'
+                data.message || 'Payment initiation failed.'
             );
-
         }
 
-        // Save payment reference.
-
-        paymentReference = response.reference;
-
-        localStorage.setItem(
-            'pending_payment_reference',
-            paymentReference
-        );
-
-        localStorage.setItem(
-            'pending_payment_amount',
-            selectedOption.savings
-        );
-
-        // Begin checking payment status.
+        paymentReference = data.reference;
 
         await verifyPayment(paymentReference);
 
     } catch (error) {
 
-        console.error('PayHero payment error:', error);
-
-        showPaymentFailed(
-            error.message ||
-            'Unable to initiate payment. Please try again.'
-        );
+        showPaymentFailed(error.message);
 
     } finally {
 
         lockPayment(false);
 
     }
+}
 
-});
+async function verifyPayment(reference) {
 
-// ========================================
-// RETRY PAYMENT
-// ========================================
+    for (let attempt = 1; attempt <= 40; attempt++) {
 
-retryBtn.addEventListener('click', () => {
+        await new Promise(resolve => setTimeout(resolve, 3000));
 
-    if (busy) return;
+        try {
 
-    paymentForm.style.display = 'block';
-    processingState.style.display = 'none';
-    failedState.style.display = 'none';
+            const data = await backendRequest(
+                '/status/' + encodeURIComponent(reference)
+            );
 
-    paymentReference = null;
+            const state = String(
+                data.state || 'PENDING'
+            ).toUpperCase();
 
-});
+            if (state === 'COMPLETED') {
 
-// ========================================
-// SELECT ANOTHER SAVINGS PLAN
-// ========================================
+                savePaymentSuccess(reference, data.amount);
+                return;
 
-backBtn.addEventListener('click', () => {
+            }
 
-    if (busy) return;
+            if (state === 'FAILED' || state === 'CANCELLED') {
 
-    paymentModal.classList.remove('show');
+                showPaymentFailed(
+                    'Payment failed or was cancelled.'
+                );
 
-    paymentForm.style.display = 'block';
-    processingState.style.display = 'none';
-    failedState.style.display = 'none';
+                return;
 
-    document.querySelectorAll('.radio-option')
-    .forEach(option => {
-        option.classList.remove('selected');
-    });
+            }
 
-    document.querySelectorAll('input[name="savings"]')
-    .forEach(input => {
-        input.checked = false;
-    });
+        } catch (error) {
 
-    selectedOption = null;
+            console.error('Payment verification:', error);
 
-    proceedBtn.disabled = true;
-
-});
-
-// ========================================
-// CLOSE MODAL WHEN CLICKING OUTSIDE
-// ========================================
-
-paymentModal.addEventListener('click', event => {
-
-    if (
-        event.target === paymentModal &&
-        !busy
-    ) {
-
-        paymentModal.classList.remove('show');
+        }
 
     }
 
-});
+    showPaymentFailed(
+        'Payment confirmation timed out. Check your M-Pesa messages before retrying.'
+    );
+}
+
+function lockPayment(value) {
+
+    busy = value;
+    payBtn.disabled = value;
+    cancelBtn.disabled = value;
+
+    payBtn.textContent = value
+        ? 'Processing...'
+        : 'Pay with M-Pesa';
+}
+
+// CONNECT PAYMENT BUTTON
+payBtn.addEventListener('click', initiatePayment);
+
+
     </script>
 </body>
 </html>
