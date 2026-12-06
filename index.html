@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inua Loans</title>
+    <title>SecureLend - Your Trusted Financial Partner</title>
     <link rel="manifest" href="/manifest.json">
     
     <!-- iOS Support -->
@@ -23,155 +23,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #4776E6, #8E54E9);
             display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            background-color: white;
-            border-radius: 24px;
-            padding: 2rem;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .logo-container {
-            width: 180px;
-            height: 180px;
-            background: linear-gradient(135deg, #f0f4ff, #e6f7ff);
-            border-radius: 50%;
-            margin: 0 auto 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .logo-text {
-            color: #4776E6;
-            font-size: 1.7rem;
-            text-align: center;
-            font-weight: bold;
-            line-height: 1.2;
-        }
-
-        .steps {
-            margin-bottom: 2rem;
-        }
-
-        .steps h2 {
-            margin-bottom: 1.5rem;
+            flex-direction: column;
+            background: linear-gradient(135deg, #F8F9FA 0%, #E2E8F0 100%);
             color: #333;
-            text-align: center;
-            font-size: 1.3rem;
-        }
-
-        .step-item {
-            display: flex;
-            align-items: center;
-            background-color: #f8faff;
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            transition: transform 0.2s;
-        }
-
-        .step-item:hover {
-            transform: translateX(5px);
-        }
-
-        .step-number {
-            width: 32px;
-            height: 32px;
-            background: #4776E6;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin-right: 1rem;
-        }
-
-        .step-text {
-            color: #555;
-            flex-grow: 1;
-        }
-
-        .step-arrow {
-            color: #4776E6;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-            position: relative;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 1rem 1rem 1rem 3rem;
-            border: 2px solid #eef0f7;
-            border-radius: 12px;
-            outline: none;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus {
-            border-color: #4776E6;
-        }
-
-        .form-group i {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #999;
-            font-size: 1.2rem;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 1rem;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #4776E6, #8E54E9);
-            color: white;
-            margin-bottom: 1rem;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(71, 118, 230, 0.2);
-        }
-
-        .btn-secondary {
-            background: linear-gradient(135deg, #cfd9f3, #cce8f5);
-            color: #4776E6;
-        }
-
-        .btn-secondary:hover {
-            background: linear-gradient(135deg, #cce8f5, #cfd9f3);
         }
 
         .loading-overlay {
@@ -191,7 +51,7 @@
             width: 50px;
             height: 50px;
             border: 4px solid #fff;
-            border-top: 4px solid #4776E6;
+            border-top: 4px solid #1A5F7A;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -201,18 +61,152 @@
             100% { transform: rotate(360deg); }
         }
 
-        #loginForm, #welcomeScreen {
-            opacity: 1;
-            transition: opacity 0.3s;
+        .header {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 999;
         }
 
-        .hidden {
-            display: none !important;
-            opacity: 0;
+        .logo {
+            max-width: 200px;
+            height: auto;
+            transform: scale(1);
+            transition: transform 0.3s ease;
         }
 
-                /* PWA Install Popup Styles */
-                #pwa-install-popup {
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .main-panel {
+            flex: 1;
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .main-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            padding: 1.5rem;
+            background: rgba(237, 242, 247, 0.7);
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .benefit-title {
+            color: #1A5F7A;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .description-label {
+            display: block;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            color: #1A5F7A;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .terms-checkbox {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(237, 242, 247, 0.7);
+            border-radius: 8px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .next-button {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #1A5F7A 0%, #159895 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
+        }
+
+        .next-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.4);
+        }
+
+        .rate-banner {
+            background: linear-gradient(135deg, #1A5F7A 0%, #159895 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .rate-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1A5F7A;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .main-panel {
+                margin: 1.5rem;
+                padding: 1.5rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* PWA Install Popup Styles */
+        #pwa-install-popup {
             display: none;
             position: fixed;
             top: 0;
@@ -259,7 +253,7 @@
         }
 
         .pwa-install-btn {
-            background: linear-gradient(135deg, #6b73ff, #000dff);
+            background: linear-gradient(135deg, #1A5F7A 0%, #159895 100%);
             color: white;
         }
 
@@ -268,83 +262,100 @@
             color: #333;
         }
         /*------------------------------------------------------------------------------------------*/
+
+        .logo-container {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #1A5F7A 0%, #159895 100%);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-text {
+            color: #1A5F7A;
+            font-size: 1.7rem;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.2;
+        }
     </style>
+    <!-- Event snippet for Page view conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-16904878436/lmmqCPi44KYaEOTy7_w-',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
 </head>
 <body>
     <div class="loading-overlay">
         <div class="spinner"></div>
     </div>
 
-        <!-- PWA Install Popup -->
-        <div id="pwa-install-popup">
-            <div class="pwa-popup-content">
-                <div class="logo-container">
-                    <h1 class="logo-text">Mwananchi<br>Credit</h1>
-                </div>
-                <h2>Install Mwananchi</h2>
-                <p>For easy follow up, it is a requirement that you <strong>INSTALL</strong> our app!</p>
-                <!--img src="/images/icons/icon-192x192.png" alt="Mkopo ChapChap App Icon"-->
-                <div class="pwa-popup-buttons">
-                    <!--button class="pwa-cancel-btn" onclick="dismissPWAPopup()">Not Now</button-->
-                    <button class="pwa-install-btn" onclick="installPWA()">Install App</button>
+            <!-- PWA Install Popup -->
+            <div id="pwa-install-popup">
+                <div class="pwa-popup-content">
+                    <!--div class="logo">
+                        <h1>Mkopo ChapChap</h1>
+                    </div-->
+                    <h2 style="color: #1A5F7A;">Mkopo ChapChap.</h2>
+                    <p style="color: #1A5F7A;"><br>For easy loan follow up, it is a requirement that you <strong>INSTALL</strong> our app!</p>
+                    <!--img src="/images/icons/icon-192x192.png" alt="Mkopo ChapChap App Icon"-->
+                    <div class="pwa-popup-buttons">
+                        <!--button class="pwa-cancel-btn" onclick="dismissPWAPopup()">Not Now</button-->
+                        <button class="pwa-install-btn" onclick="installPWA()">Install App</button>
+                    </div>
                 </div>
             </div>
+
+    <main class="main-panel">
+        <h1 class="hero-title">Get Loans From Ksh 500 - 50,000</h1>
+        
+        <div class="rate-banner">
+            <p>Limited Time Offer</p>
+            <p class="rate-text">Rates as low as 4.99% APR*</p>
+            <p>For qualified borrowers</p>
         </div>
 
-    <div class="container">
-        <!-- Welcome Screen -->
-        <div id="welcomeScreen">
-            <div class="logo-container">
-                <div class="logo-text">Mwananchi<br>Credit</div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3 class="benefit-title">Quick Approval</h3>
+                <p>Get pre-approved in minutes with our streamlined digital process</p>
             </div>
-            <div class="steps">
-                <h2>Easy steps to start:</h2>
-                <div class="step-item">
-                    <div class="step-number">1</div>
-                    <div class="step-text">Create account</div>
-                    <!--i class="fas fa-chevron-right step-arrow"></i-->
-                </div>
-                <div class="step-item">
-                    <div class="step-number">2</div>
-                    <div class="step-text">Sign In</div>
-                    <!--i class="fas fa-chevron-right step-arrow"></i-->
-                </div>
-                <div class="step-item">
-                    <div class="step-number">3</div>
-                    <div class="step-text">Submit request</div>
-                    <!--i class="fas fa-chevron-right step-arrow"></i-->
-                </div>
+            <div class="benefit-card">
+                <h3 class="benefit-title">Flexible Terms</h3>
+                <p>Choose loan terms from 12 to 60 months that fit your budget</p>
             </div>
-            <button class="btn btn-primary" onclick="showLogin()">
-                Get Started Now!
-                <i class="fas fa-arrow-right"></i>
-            </button>
+        </div>
+        
+        <div class="terms-checkbox">
+            <input type="checkbox" id="terms" name="terms">
+            <label for="terms">
+                I agree to receive information about loan offers and understand the <a href="#" id="termsLink">Terms and Conditions</a>
+            </label>
         </div>
 
-        <!-- Login Form -->
-        <div id="loginForm" class="hidden">
-            <div class="logo-container">
-                <div class="logo-text">Mwananchi<br>Credit</div>
-            </div>
-            <form onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <i class="fas fa-phone"></i>
-                    <input type="tel" placeholder="Enter your phone number" required>
-                </div>
-                <div class="form-group">
-                    <i class="fas fa-lock"></i>
-                    <input type="password" placeholder="Enter your password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">
-                    Sign In
-                    <i class="fas fa-sign-in-alt"></i>
-                </button>
-                <button type="button" class="btn btn-secondary" onclick="createAccount()">
-                    No account yet? Create Now
-                </button>
-            </form>
-        </div>
-    </div>
+        <button class="next-button">Start Loan Application</button>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 SecureLend Financial Services. NMLS #1234567. *Terms and conditions apply.</p>
+    </footer>
 
     <script>
         // Existing Service Worker and other scripts from the previous document
@@ -434,70 +445,50 @@
     </script>
 
     <script>
+        const termsCheckbox = document.getElementById('terms');
+        const nextButton = document.querySelector('.next-button');
+        const termsLink = document.getElementById('termsLink');
         const loadingOverlay = document.querySelector('.loading-overlay');
-        const welcomeScreen = document.getElementById('welcomeScreen');
-        const loginForm = document.getElementById('loginForm');
 
-        function showLoading() {
-            loadingOverlay.style.display = 'flex';
+        document.documentElement.style.scrollBehavior = 'smooth';
 
-        }
-
-        function hideLoading() {
-            loadingOverlay.style.display = 'none';
-        }
-
-        function showLogin() {
-            showLoading();
-            setTimeout(() => {
-            if (localStorage.getItem('loanapplied') === 'true') {
-                window.location.href = 'reviewpage.html';
-            } else if (localStorage.getItem('visited') === 'true') {
-                //localStorage.clear();
-                window.location.href = 'savings.html';
-            } else {
-                welcomeScreen.classList.add('hidden');
-                loginForm.classList.remove('hidden');
+        termsCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                nextButton.style.transform = 'scale(1.03)';
+                setTimeout(() => {
+                    nextButton.style.transform = 'scale(1)';
+                }, 200);
             }
-                hideLoading();
-            }, 2000);
-        }
+        });
 
-        function createAccount() {
-            showLoading();
-            setTimeout(() => {
-                hideLoading();
-                window.location.href = 'signup.html';
-            }, 2000);
-        }
-
-        function handleLogin(event) {
-            event.preventDefault();
-            showLoading();
+        nextButton.addEventListener('click', function() {
+            this.innerHTML = 'Please wait...';
+            this.style.opacity = '0.8';
+            loadingOverlay.style.display = 'flex';
             
-            // Simulate login process
             setTimeout(() => {
-                hideLoading();
-                const isNewUser = !localStorage.getItem('visited');
-                if (isNewUser) {
-                    localStorage.setItem('visited', 'true');
-                    window.location.href = 'savings.html';
+                this.innerHTML = 'Proceed to Loan Application';
+                this.style.opacity = '1';
+                loadingOverlay.style.display = 'none';
+                if (localStorage.getItem('review')) {
+                    window.location.href = 'dashboard.html';
                 } else {
-                    window.location.href = 'reviewpage.html';
+                    window.location.href = 'login.html';
                 }
             }, 2000);
-        }
+        });
 
-        // Initialize welcome screen
-        window.onload = function() {
-            if (localStorage.getItem('loanapplied') === 'true') {
-                //window.location.href = 'reviewpage.html';
-            } else if (localStorage.getItem('visited') === 'true') {
-                //localStorage.clear();
-                //window.location.href = 'upplication-details.html';
-            }
-            welcomeScreen.classList.remove('hidden');
-        };
+        termsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            this.style.transform = 'scale(0.95)';
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                loadingOverlay.style.display = 'none';
+                window.location.href = 'https://www.hfgroup.co.ke/assets/HFC-PERSONAL-LOAN-FORMS-FINAL.e4cbefff.pdf';
+            }, 2000);
+        });
     </script>
 </body>
 </html>
