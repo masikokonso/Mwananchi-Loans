@@ -483,6 +483,7 @@
 
         
 
+
 'use strict';
 
 // ========================================
@@ -492,10 +493,8 @@
 const PAYMENT_API =
     'https://payhero-callback-setup.onrender.com';
 
-// IMPORTANT:
-// Configure authentication securely on your backend.
-// Do not expose a private API key in browser JavaScript.
-
+// Required configuration variable.
+// Do not publish a live secret in browser code.
 const PAYMENT_API_TOKEN = 'VhofCA0BxzLOO5WpvlaJIlP8LdoXV39IcxBQSqZgXS0';
 
 // ========================================
@@ -542,7 +541,7 @@ const backBtn =
     document.getElementById('backBtn');
 
 // ========================================
-// SAVINGS OPTIONS
+// SAVINGS PLANS
 // ========================================
 
 const savingsPlans = [
@@ -564,10 +563,81 @@ const savingsPlans = [
 let selectedOption = null;
 let busy = false;
 let paymentReference = null;
-let youphone = '';
 
 const money = amount =>
     'Ksh ' + Number(amount).toLocaleString('en-KE');
+
+// ========================================
+// PHONE NUMBER NORMALIZATION
+// ========================================
+
+function normalizePhone(value) {
+
+    let phone = String(value || '')
+        .replace(/\D/g, '');
+
+    if (phone.startsWith('254')) {
+        phone = phone.substring(3);
+    }
+
+    if (phone.startsWith('0')) {
+        phone = phone.substring(1);
+    }
+
+    if (!/^[17]\d{8}$/.test(phone)) {
+        throw new Error(
+            'Enter a valid Kenyan M-Pesa phone number.'
+        );
+    }
+
+    return '0' + phone;
+}
+
+// ========================================
+// LOAD SAVED PHONE NUMBER
+// ========================================
+
+function loadSavedPhone() {
+
+    const savedPhone =
+        localStorage.getItem('phone') || '';
+
+    mpesaPhoneInput.value = savedPhone;
+
+}
+
+loadSavedPhone();
+
+// ========================================
+// OPEN PAYMENT MODAL
+// ========================================
+
+function openPaymentModal(plan) {
+
+    if (!plan || busy) return;
+
+    selectedOption = plan;
+
+    document.getElementById('modalSavings')
+        .textContent = money(plan.savings);
+
+    document.getElementById('modalLimit')
+        .textContent = money(plan.loan);
+
+    document.getElementById('modalAmount')
+        .textContent = money(plan.savings);
+
+    // Automatically prefill saved phone.
+    mpesaPhoneInput.value =
+        localStorage.getItem('phone') || '';
+
+    paymentForm.style.display = 'block';
+    processingState.style.display = 'none';
+    failedState.style.display = 'none';
+
+    paymentModal.classList.add('show');
+
+}
 
 // ========================================
 // DISPLAY SAVINGS OPTIONS
@@ -603,12 +673,14 @@ function renderSavingsOptions() {
 
         radio.addEventListener('change', () => {
 
+            if (busy) return;
+
             selectedOption = plan;
 
             document.querySelectorAll('.radio-option')
-                .forEach(option =>
-                    option.classList.remove('selected')
-                );
+                .forEach(option => {
+                    option.classList.remove('selected');
+                });
 
             label.classList.add('selected');
 
@@ -623,6 +695,9 @@ function renderSavingsOptions() {
                 ' | Proposed loan limit: ' +
                 money(plan.loan);
 
+            // Open popup immediately.
+            openPaymentModal(plan);
+
         });
 
         savingsOptions.appendChild(label);
@@ -631,62 +706,23 @@ function renderSavingsOptions() {
 
 }
 
-// Run immediately.
+// Initialize savings plans.
 renderSavingsOptions();
 
 // ========================================
-// PHONE NORMALIZATION
-// ========================================
-
-function normalizePhone(value) {
-
-    let phone = String(value || '')
-        .replace(/\D/g, '');
-
-    if (phone.startsWith('254')) {
-        phone = phone.substring(3);
-    }
-
-    if (phone.startsWith('0')) {
-        phone = phone.substring(1);
-    }
-
-    if (!/^[17]\d{8}$/.test(phone)) {
-        throw new Error(
-            'Enter a valid Kenyan M-Pesa phone number.'
-        );
-    }
-
-    return '0' + phone;
-}
-
-// ========================================
-// OPEN PAYMENT MODAL
+// OPTIONAL PROCEED BUTTON
 // ========================================
 
 proceedBtn.addEventListener('click', () => {
 
-    if (!selectedOption) return;
+    if (!selectedOption || busy) return;
 
-    document.getElementById('modalSavings')
-        .textContent = money(selectedOption.savings);
-
-    document.getElementById('modalLimit')
-        .textContent = money(selectedOption.loan);
-
-    document.getElementById('modalAmount')
-        .textContent = money(selectedOption.savings);
-
-    paymentForm.style.display = 'block';
-    processingState.style.display = 'none';
-    failedState.style.display = 'none';
-
-    paymentModal.classList.add('show');
+    openPaymentModal(selectedOption);
 
 });
 
 // ========================================
-// CLOSE MODAL
+// CLOSE PAYMENT MODAL
 // ========================================
 
 cancelBtn.addEventListener('click', () => {
@@ -707,6 +743,9 @@ async function backendRequest(path, options = {}) {
         ...(options.headers || {})
     };
 
+    // Use a protected backend authentication mechanism.
+    // Never expose a live private API key to visitors.
+
     if (PAYMENT_API_TOKEN) {
         headers['X-API-Key'] = PAYMENT_API_TOKEN;
     }
@@ -726,10 +765,12 @@ async function backendRequest(path, options = {}) {
     try {
         data = JSON.parse(raw);
     } catch {
+
         throw new Error(
             'Invalid server response: HTTP ' +
             response.status
         );
+
     }
 
     if (!response.ok) {
@@ -802,6 +843,9 @@ async function initiatePayment() {
             mpesaPhoneInput.value
         );
 
+        // Save normalized phone number.
+        localStorage.setItem('phone', phone);
+
     } catch (error) {
 
         alert(error.message);
@@ -844,6 +888,17 @@ async function initiatePayment() {
         }
 
         paymentReference = data.reference;
+
+        // Save pending transaction.
+        localStorage.setItem(
+            'mkopo_chapchap_pending',
+            JSON.stringify({
+                reference: paymentReference,
+                amount: selectedOption.savings,
+                phone: phone,
+                createdAt: new Date().toISOString()
+            })
+        );
 
         await verifyPayment(paymentReference);
 
@@ -898,6 +953,10 @@ async function verifyPayment(reference) {
                 state === 'CANCELLED'
             ) {
 
+                localStorage.removeItem(
+                    'mkopo_chapchap_pending'
+                );
+
                 showPaymentFailed(
                     'Payment failed or was cancelled.'
                 );
@@ -933,7 +992,8 @@ function savePaymentSuccess(reference, amount) {
 
         savingsAmount: selectedOption.savings,
 
-        paymentAmount: amount ?? selectedOption.savings,
+        paymentAmount:
+            amount ?? selectedOption.savings,
 
         paymentStatus: 'success',
 
@@ -950,13 +1010,22 @@ function savePaymentSuccess(reference, amount) {
         JSON.stringify(record)
     );
 
+    localStorage.removeItem(
+        'mkopo_chapchap_pending'
+    );
+
     paymentForm.style.display = 'none';
     processingState.style.display = 'none';
     failedState.style.display = 'none';
 
+    const oldSuccess =
+        paymentModal.querySelector('.payment-success');
+
+    if (oldSuccess) oldSuccess.remove();
+
     const success = document.createElement('div');
 
-    success.className = 'result';
+    success.className = 'result payment-success';
     success.style.display = 'block';
 
     success.textContent =
@@ -965,8 +1034,6 @@ function savePaymentSuccess(reference, amount) {
     paymentModal.querySelector('.modal-content')
         .appendChild(success);
 
-    // Redirect only after payment confirmation.
-    // Change this to your actual next page.
     setTimeout(() => {
 
         window.location.href = 'pending.html';
@@ -976,7 +1043,7 @@ function savePaymentSuccess(reference, amount) {
 }
 
 // ========================================
-// BUTTON CONNECTIONS
+// PAY BUTTON CONNECTION
 // ========================================
 
 payBtn.addEventListener(
@@ -984,35 +1051,44 @@ payBtn.addEventListener(
     initiatePayment
 );
 
+// ========================================
+// RETRY PAYMENT
+// ========================================
+
 retryBtn.addEventListener('click', () => {
 
-    if (!busy) {
+    if (busy) return;
 
-        paymentForm.style.display = 'block';
-        processingState.style.display = 'none';
-        failedState.style.display = 'none';
+    paymentForm.style.display = 'block';
+    processingState.style.display = 'none';
+    failedState.style.display = 'none';
 
-    }
+    mpesaPhoneInput.value =
+        localStorage.getItem('phone') || '';
 
 });
+
+// ========================================
+// CHOOSE DIFFERENT SAVINGS PLAN
+// ========================================
 
 backBtn.addEventListener('click', () => {
 
-    if (!busy) {
+    if (busy) return;
 
-        paymentModal.classList.remove('show');
+    paymentModal.classList.remove('show');
 
-        selectedOption = null;
+    selectedOption = null;
+    paymentReference = null;
 
-        proceedBtn.disabled = true;
+    proceedBtn.disabled = true;
 
-        resultLabel.style.display = 'none';
+    resultLabel.style.display = 'none';
 
-        renderSavingsOptions();
-
-    }
+    renderSavingsOptions();
 
 });
+
 
 
     </script>
