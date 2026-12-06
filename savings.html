@@ -486,6 +486,9 @@
 
 'use strict';
 
+const name = localStorage.getItem("name") || "Customer";
+
+document.getElementById("usernames").textContent = name + ",";
 // ========================================
 // PAYHERO CONFIGURATION
 // ========================================
