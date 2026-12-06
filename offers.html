@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mkopo Chapchap - Loan Offers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #2d3748;
+        }
+
+        .header {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .offers-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .user-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #2c5282;
+            background: transparent;
+            color: #2c5282;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: #2c5282;
+            color: white;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .offer-type {
+            color: #2c5282;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .amount-range {
+            font-size: 1.25rem;
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            text-align: left;
+            margin: 1.5rem 0;
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: #2c5282;
+            position: absolute;
+            left: 0;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(44, 82, 130, 0.3);
+        }
+
+        .badge {
+            background: #48bb78;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: #2d3748;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .offers-container {
+                margin: 1.5rem auto;
+            }
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #fff;
+            border-top: 4px solid #4776E6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+    <header class="header">
+        <h1 style="color: #2c5282; font-size: 2rem;">Mkopo Chapchap</h1>
+    </header>
+
+    <main class="offers-container">
+        <div class="user-toggle">
+            <button class="toggle-btn active" onclick="toggleUserType('new')">New Customer</button>
+            <button class="toggle-btn" onclick="toggleUserType('existing')">Existing Customer</button>
+        </div>
+
+        <div id="new-user-offers" class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-type">Starter Loan</div>
+                <div class="amount-range">KSH 500 - 5,000</div>
+                <ul class="feature-list">
+                    <li>Quick approval within 24 hours</li>
+                    <li>15% annual interest rate</li>
+                    <li>3-month repayment period</li>
+                    <li>No collateral required</li>
+                    <li>2 guarantor needed</li>
+                </ul>
+                <button class="apply-btn" onclick="opennext()">Apply Now</button>
+            </div>
+
+            <div class="offer-card">
+                <div class="offer-type">Growth Loan</div>
+                <div class="amount-range">KSH 5,000 - 10,000</div>
+                <ul class="feature-list">
+                    <li>Approval within 24 hours</li>
+                    <li>18% annual interest rate</li>
+                    <li>6-month repayment period</li>
+                    <li>Basic credit check required</li>
+                    <li>2 guarantors needed</li>
+                </ul>
+                <button class="apply-btn" onclick="opennext()">Apply Now</button>
+            </div>
+        </div>
+
+        <div id="existing-user-offers" class="offers-grid" style="display: none;">
+            <div class="offer-card">
+                <span class="badge">Premium Benefits</span>
+                <div class="offer-type">Silver Loan</div>
+                <div class="amount-range">KSH 15,000 - 30,000</div>
+                <ul class="feature-list">
+                    <li>13% annual interest rate</li>
+                    <li>Up to 12-month repayment period</li>
+                    <li>Priority processing</li>
+                    <li>Flexible guarantor options</li>
+                    <li>Free financial advisory</li>
+                </ul>
+                <button class="apply-btn" onclick="opennexttt()" id="nexttt">Apply Now</button>
+            </div>
+
+            <div class="offer-card">
+                <span class="badge">VIP Access</span>
+                <div class="offer-type">Gold Loan</div>
+                <div class="amount-range">KSH 35,000 - 75,000</div>
+                <ul class="feature-list">
+                    <li>11% annual interest rate</li>
+                    <li>Up to 24-month repayment period</li>
+                    <li>Instant approval</li>
+                    <li>Customizable repayment schedule</li>
+                    <li>Dedicated account manager</li>
+                </ul>
+                <button class="apply-btn" onclick="opennextt()" id="nextt">Apply Now</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Mkopo Chapchap. Licensed by Central Bank of Kenya.</p>
+    </footer>
+
+    <script>
+        function toggleUserType(userType) {
+            const newUserOffers = document.getElementById('new-user-offers');
+            const existingUserOffers = document.getElementById('existing-user-offers');
+            const buttons = document.querySelectorAll('.toggle-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if (userType === 'new') {
+                newUserOffers.style.display = 'grid';
+                existingUserOffers.style.display = 'none';
+                buttons[0].classList.add('active');
+            } else {
+                newUserOffers.style.display = 'none';
+                existingUserOffers.style.display = 'grid';
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function showLoading() {
+            document.querySelector('.loading-overlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.querySelector('.loading-overlay').style.display = 'none';
+        }
+
+        function opennext() {
+            showLoading();
+
+            // Simulate verification delay
+            setTimeout(() => {
+                hideLoading();
+                window.location.href = 'otherdetails.html';
+            }, 2000);
+        }
+
+        function opennextt() {
+            showLoading();
+
+            // Simulate verification delay
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('nextt').textContent = 'Existing customers only';
+            }, 2000);
+        }
+
+        function opennexttt() {
+            showLoading();
+
+            // Simulate verification delay
+            setTimeout(() => {
+                hideLoading();
+                document.getElementById('nexttt').textContent = 'Existing customers only';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

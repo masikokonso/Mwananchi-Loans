@@ -3,209 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Eligibility</title>
+    <title>Mkopo Chapchap - Loan Status</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #555ab1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #2d3748;
         }
 
         .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-
-        .logo-circle {
-            width: 30px;
-            height: 30px;
-            background-color: #cdf4d0;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .bolt {
-            color: #00c853;
-            font-size: 1.2em;
-        }
-
-        .dark-mode {
-            background: #cdf4d0;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        h1 {
-            font-size: 1.8em;
             text-align: center;
-            margin: 30px 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        .loan-message {
-            background: #070930;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 20px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: white;
-        }
-
-        .verify-button {
-            background: #037d36;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 12px;
-            border: none;
-            width: 100%;
-            font-size: 1em;
-            cursor: pointer;
-            margin: 10px 0;
-        }
-
-        .verify-buttons {
-            background: #05a247;
-            color: white;
-            /*padding: 12px 20px;*/
-            border-radius: 25px;
-            border: none;
-            width: 100%;
-            align-self: center;
-            align-items: center;
-            align-content: center;
-            font-size: 1em;
-            cursor: pointer;
-            margin: 10px 0;
-        }
-
-        .loan-table {
-            background: white;
-            border-radius: 12px;
-            border-color: #000000;
-            overflow: hidden;
-            margin: 20px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .loan-table div {
-            display: flex;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .loan-table div:last-child {
-            border-bottom: none;
-        }
-
-        .loan-table .label {
+        .status-panel {
             flex: 1;
-            padding: 15px;
-            background: #ddeefa;
-            color: #000000;
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
-        .loan-table .labels {
-            flex: 1;
-            padding: 15px;
-            background: #ddeefa51;
-            color: #000000;
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c5282;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
         }
 
-        .loan-table .value {
-            flex: 1;
-            padding: 15px;
-            color: #333;
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
         }
 
         .status-pending {
-            background: #26d672;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
         }
 
-        .status-not-verified {
-            background: #e6061d;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            display: inline-block;
+        .status-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-processing {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .info-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .timeline {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .timeline-item:last-child {
+            border-left: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -0.5rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #2c5282;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-date {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-required {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 2rem;
         }
 
         .footer {
             text-align: center;
-            color: wheat;
-            margin-top: 20px;
-            font-size: 0.9em;
+            padding: 2rem;
+            background: #2d3748;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .status-panel {
+                margin: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <div class="logo">
-            Inua Loans
-            <div class="logo-circle">
-                <span class="bolt">⚡</span>
-            </div>
-        </div>
-        <div class="dark-mode">🌙</div>
-    </div>
+    <header class="header">
+        <h1 style="color: #2c5282; font-size: 2rem;">Mkopo Chapchap</h1>
+    </header>
 
-    <h1>Your loan application was successful. Kindly wait as we process</h1>
+    <main class="status-panel" id="statusPanel">
+        <h1 class="section-title">Loan Application Status</h1>
+        
+        <div id="statusBadge" class="status-badge status-processing">PROCESSING</div>
 
-    <div class="loan-message">
-        Your loan application was successful and is under review. Your M-Pesa account will be credited as soon as the review is completed.
-        <button class="verify-buttons">Your Loan Application Details :</button>
-    </div>
+        <div class="info-section" id="infoSection">
+            <!-- Will be populated by JavaScript -->
+        </div>
 
-    <div class="loan-table">
-        <div>
-            <div class="label">Name :</div>
-            <div class="label" id="loan-type">Personal Loan</div>
+        <div class="timeline" id="timeline">
+            <h2 style="margin-bottom: 1.5rem;">Application Timeline</h2>
+            <!-- Will be populated by JavaScript -->
         </div>
-        <div>
-            <div class="labels">Applied Amount :</div>
-            <div class="labels">Ksh. 6,500</div>
-        </div>
-        <div>
-            <div class="label">Loan Status :</div>
-            <div class="label"><span class="status-pending">Processing...</span></div>
-        </div>
-        <div>
-            <div class="labels">Account Savings :</div>
-            <div class="labels">Ksh. 150</div>
-        </div>
-        <div>
-            <div class="label">Disbursement Status :</div>
-            <div class="label"><span class="status-not-verified">Pending</span></div>
-        </div>
-    </div>
 
-    <!--button class="verify-button">COMPLETE VERIFICATION</button-->
+        <div class="action-required" id="actionRequired">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </main>
 
-    <div class="footer">
-        © Inua Loans 2024
-    </div>
+    <footer class="footer">
+        <p>&copy; 2025 Mkopo Chapchap. Licensed by Central Bank of Kenya.</p>
+    </footer>
+
     <script>
-            const loanType = localStorage.getItem("name") || "Education Loan";
-            document.getElementById("loan-type").textContent = loanType;
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get current application ID
+            const currentApplicationId = localStorage.getItem('mkopo_current_application');
+            if (!currentApplicationId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Get loan applications from localStorage
+            const applications = JSON.parse(localStorage.getItem('mkopo_loan_applications')) || [];
+            const currentApplication = applications.find(app => app.applicationId === currentApplicationId);
+
+            if (!currentApplication) {
+                alert('Application not found');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update status badge
+            const statusBadge = document.getElementById('statusBadge');
+            statusBadge.className = `status-badge status-${currentApplication.status.toLowerCase()}`;
+            statusBadge.textContent = currentApplication.status.toUpperCase();
+
+            // Update info section
+            const infoSection = document.getElementById('infoSection');
+            infoSection.innerHTML = `
+                <div class="info-row">
+                    <span class="info-label">Application ID</span>
+                    <span class="info-value">${currentApplication.applicationId}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Loan Amount</span>
+                    <span class="info-value">KSH ${Number(currentApplication.loanAmount).toLocaleString()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Term</span>
+                    <span class="info-value">${currentApplication.loanTerm} months</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Monthly Payment</span>
+                    <span class="info-value">KSH ${Number(currentApplication.monthlyPayment).toLocaleString()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Total Repayment</span>
+                    <span class="info-value">KSH ${Number(currentApplication.totalRepayment).toLocaleString()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Interest Rate</span>
+                    <span class="info-value">${(currentApplication.interestRate * 100)}% per annum</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Application Date</span>
+                    <span class="info-value">${new Date(currentApplication.timestamp).toLocaleDateString()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Approval Chance</span>
+                    <span class="info-value">${currentApplication.approvalChance}</span>
+                </div>
+            `;
+
+            // Create timeline
+            const timeline = document.getElementById('timeline');
+            const timelineContent = document.createElement('div');
+            
+            // Application submitted
+            timelineContent.innerHTML += createTimelineItem(
+                currentApplication.timestamp,
+                'Application Submitted',
+                'Your loan application has been received and is under review.'
+            );
+
+            // Add automatic timeline items based on status
+            if (currentApplication.status !== 'pending') {
+                timelineContent.innerHTML += createTimelineItem(
+                    new Date(new Date(currentApplication.timestamp).getTime() + 2 * 60 * 60 * 1000).toISOString(),
+                    'Initial Review Complete',
+                    'Your application has passed the initial eligibility check.'
+                );
+
+                timelineContent.innerHTML += createTimelineItem(
+                    new Date(new Date(currentApplication.timestamp).getTime() + 4 * 60 * 60 * 1000).toISOString(),
+                    'Guarantor Verification',
+                    'Currently verifying guarantor information and documents.'
+                );
+            }
+
+            timeline.appendChild(timelineContent);
+
+            // Update action required section
+            const actionRequired = document.getElementById('actionRequired');
+            actionRequired.innerHTML = `
+                <h3 style="color: #92400e; margin-bottom: 0.5rem;">Action Required</h3>
+                <p>Please ensure your guarantors (${currentApplication.guarantor1Phone} and ${currentApplication.guarantor2Phone}) 
+                   respond to our verification SMS within 24 hours to avoid delays in processing.</p>
+            `;
+        });
+
+        function createTimelineItem(timestamp, title, description) {
+            const date = new Date(timestamp);
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">${date.toLocaleDateString()} - ${date.toLocaleTimeString()}</div>
+                        <strong>${title}</strong>
+                        <p>${description}</p>
+                    </div>
+                </div>
+            `;
+        }
     </script>
 </body>
 </html>

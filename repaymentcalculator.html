@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mkopo Chapchap - Loan Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #2d3748;
+        }
+
+        .header {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .calculator-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .savings-promotion {
+            background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .savings-promotion h2 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .savings-promotion p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group select:focus, .input-group input:focus {
+            border-color: #2c5282;
+            outline: none;
+        }
+
+        .result-card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(44, 82, 130, 0.3);
+        }
+
+        .savings-btn {
+            background: white;
+            color: #2c5282;
+            border: 2px solid white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: #2d3748;
+            color: white;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 style="color: #2c5282; font-size: 2rem;">Mkopo Chapchap</h1>
+    </header>
+
+    <main class="main-container">
+        <div class="savings-promotion">
+            <h2>💰 Unlock Higher Loan Limits!</h2>
+            <p>Open a savings account with us and increase your loan limit by up to 300%! Start with just KSH 1,000 and watch your borrowing power grow. Plus, earn competitive interest rates on your savings.</p>
+            <button class="action-btn savings-btn" onclick="location.href='savings-account.html'">Open Savings Account</button>
+        </div>
+
+        <div class="calculator-section">
+            <h2 style="margin-bottom: 2rem; color: #2c5282;">Loan Calculator</h2>
+            
+            <div class="calculator-grid">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label for="loan-type">Select Loan Type</label>
+                        <select id="loan-type" onchange="updateLoanDetails()">
+                            <option value="starter">Starter Loan (KSH 1,000 - 10,000)</option>
+                            <option value="growth">Growth Loan (KSH 10,001 - 50,000)</option>
+                            <option value="silver">Silver Loan (KSH 50,000 - 250,000)</option>
+                            <option value="gold">Gold Loan (KSH 250,001 - 1,000,000)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loan-amount">Loan Amount (KSH)</label>
+                        <input type="number" id="loan-amount" min="1000" max="1000000" value="5000" onchange="calculateLoan()">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="repayment-period">Repayment Period</label>
+                        <select id="repayment-period" onchange="calculateLoan()">
+                            <option value="3">3 Months</option>
+                            <option value="6">6 Months</option>
+                            <option value="12">12 Months</option>
+                            <option value="24">24 Months</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3 style="margin-bottom: 1.5rem; color: #2c5282;">Loan Summary</h3>
+                    <div class="result-item">
+                        <span>Monthly Payment:</span>
+                        <span id="monthly-payment">KSH 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Interest:</span>
+                        <span id="total-interest">KSH 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Amount:</span>
+                        <span id="total-amount">KSH 0</span>
+                    </div>
+                    <button class="action-btn" style="width: 100%; margin-top: 1rem;" onclick="location.href='loan-application.html'">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Mkopo Chapchap. Licensed by Central Bank of Kenya.</p>
+    </footer>
+
+    <script>
+        const loanTypes = {
+            starter: { minAmount: 1000, maxAmount: 10000, interestRate: 0.15 },
+            growth: { minAmount: 10001, maxAmount: 50000, interestRate: 0.18 },
+            silver: { minAmount: 50000, maxAmount: 250000, interestRate: 0.13 },
+            gold: { minAmount: 250001, maxAmount: 1000000, interestRate: 0.11 }
+        };
+
+        function updateLoanDetails() {
+            const loanType = document.getElementById('loan-type').value;
+            const loanAmountInput = document.getElementById('loan-amount');
+            const { minAmount, maxAmount } = loanTypes[loanType];
+            
+            loanAmountInput.min = minAmount;
+            loanAmountInput.max = maxAmount;
+            loanAmountInput.value = Math.min(Math.max(loanAmountInput.value, minAmount), maxAmount);
+            
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const loanType = document.getElementById('loan-type').value;
+            const amount = parseFloat(document.getElementById('loan-amount').value);
+            const months = parseInt(document.getElementById('repayment-period').value);
+            const { interestRate } = loanTypes[loanType];
+
+            const monthlyInterestRate = interestRate / 12;
+            const monthlyPayment = (amount * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, months)) / (Math.pow(1 + monthlyInterestRate, months) - 1);
+            const totalAmount = monthlyPayment * months;
+            const totalInterest = totalAmount - amount;
+
+            document.getElementById('monthly-payment').textContent = `KSH ${monthlyPayment.toFixed(2)}`;
+            document.getElementById('total-interest').textContent = `KSH ${totalInterest.toFixed(2)}`;
+            document.getElementById('total-amount').textContent = `KSH ${totalAmount.toFixed(2)}`;
+        }
+
+        // Initialize calculations
+        updateLoanDetails();
+    </script>
+</body>
+</html>
