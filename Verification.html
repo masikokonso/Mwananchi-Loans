@@ -3,607 +3,431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Eligibility</title>
+    <title> Mkopo Chapchap - Savings & Loan Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #1A5F7A;
+            --secondary-color: #159895;
+            --background-color: #F8F9FA;
+            --text-color: #333;
+            --accent-color: #57C5B6;
+            --light-accent: #9BE8D8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 600px;
-            margin: 20px auto;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--background-color) 0%, #E9ECEF 100%);
+            line-height: 1.6;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             padding: 20px;
-            /*background: linear-gradient(135deg, #555ab1, #070930);*/
-            background: linear-gradient(135deg, #070930, #555ab1);
-            /*background-color: #f2f8fc;*/
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .loan-container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.07);
+            width: 100%;
+            max-width: 700px;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loan-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .loan-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .loan-header h1 {
+            color: var(--primary-color);
             margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
         }
 
-        .logo {
+        .loan-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .recent-loans {
+            background-color: var(--primary-color);
+            padding: 5px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+        }
+
+        .savings-info {
+            background-color: #F0F4F8;
+            border-left: 4px solid var(--primary-color);
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .savings-steps {
+            background-color: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .savings-step {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: bold;
-            font-size: 1.2em;
+            margin-bottom: 7px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #F0F0F0;
         }
 
-        .logo-circle {
+        .savings-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
             width: 30px;
             height: 30px;
-            background-color: #cdf4d0;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .bolt {
-            color: #00c853;
-            font-size: 1.2em;
-        }
-
-        .dark-mode {
-            background: #cdf4d0;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        h1 {
-            font-size: 1.0em;
-            text-align: center;
-            margin: 30px 0;
-            margin-top: + 15%;
+            margin-right: 15px;
             font-weight: bold;
         }
 
-        h2 {
-            font-size: 1.2em;
-            text-align: center;
-            margin: 30px 20px;
-            margin-top: + 25%;
-            border-radius: 5px;
+        .step-details {
+            flex-grow: 1;
+        }
+
+        .step-details strong {
+            color: var(--secondary-color);
+        }
+
+        .copy-till-btn {
             width: 70%;
-            margin-left: 15%;
+            padding: 9px;
+            background: linear-gradient(135deg, greenyellow, green);
             color: white;
-        }
-
-        h4 {
-            font-size: 0.8em;
-            text-align: center;
-            margin: 30px 20px;
-            margin-top: 4%;
-            border-radius: 5px;
-            width: 100%;
-            margin-left: 0%;
-            color: white;
-        }
-
-        h3 {
-            font-size: 0.1em;
-            text-align: center;
-            margin: 30px 0;
-            margin-top: -10%;           
-        }
-
-        h5 {
-            font-size: 0.8em;
-            margin: 30px 0;
-            margin-left: 5%;
-            margin-top: -5%;
-        }
-
-        h6 {
-            font-size: 1.1em;
-            margin: 30px 0;
-            margin-left: 5%;
-        }
-
-        .loan-message {
-            background: linear-gradient(135deg, #555ab1, #070930);
-            padding: 20px;
-            border-radius: 52px;
-            margin: 20px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            height: 65%;
-            margin-top: 4.5%;
-        }
-
-        .loan-messages {
-            background: linear-gradient(135deg, #555ab1, #070930);
-            padding: 10px;
-            border-radius: 12px;
-            margin: 10px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-top: 4.5%;
-            height: 20%;
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            margin-top: 5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-left: 30%;
         }
 
         .verify-button {
-            background: linear-gradient(135deg, #555ab1, #070930);
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
             color: white;
-            font-size: 1.2em;
-            padding: 12px 20px;
-            border-radius: 52px;
-            margin: 10px 0;
-            margin-left: 10%;
-            font-weight: bold;
-            width: 80%;
             border: none;
-
-            border: none;
-            width: 80%;
-            font-size: 1.2em;
+            border-radius: 8px;
             cursor: pointer;
-            margin: 10px 0;
-            margin-left: 10%;
-            font-weight: bold;
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .verify-buttons {
-            background: #05a247;
-            color: white;
-            /*padding: 12px 20px;*/
-            border-radius: 25px;
-            border: none;
-            width: 100%;
-            align-self: center;
-            align-items: center;
-            align-content: center;
-            font-size: 1em;
-            cursor: pointer;
-            margin: 10px 0;
-        }
-
-        .loan-table {
-            background: #ddeefa;
-            border-radius: 12px;
-            border-color: #000000;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-top: -7%;
-            width: 90%;
-            margin-left: 5%;
-        }
-
-        .loan-tabless {
-            background: #ddeefa;
-            border-radius: 12px;
-            border-color: #000000;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-top: +5%;
-            width: 100%;
-            margin-left: 0.5%;
-        }
-
-        .loan-table div {
-            display: flex;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .loan-table div:last-child {
-            border-bottom: none;
-        }
-
-        .loan-table .label {
-            flex: 1;
-            padding: 15px;
-            background: #ddeefa;
-            color: #000000;    
-            width: 100%;        
-        }
-
-        .loan-table .labels {
-            flex: 1;
-            padding: 15px;
-            background: #ddeefa51;
-            color: #000000;
-            width: 100%;
-        }
-
-        .loan-table .value {
-            flex: 1;
-            padding: 15px;
-            color: #333;
-        }
-
-        .loan-tables div {
-            display: flex;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .loan-tables div:last-child {
-            border-bottom: none;
-        }
-
-        .loan-tabless .label {
-            flex: 1;
-            padding: 15px;
-            background: #ddeefa;
-            color: #000000;            
-        }
-
-        .loan-tabless .labels {
-            flex: 1;
-            padding: 15px;
-            background: #ddeefa51;
-            color: #000000;
-            width: 100%;
-        }
-
-        .loan-tabless .value {
-            flex: 1;
-            padding: 15px;
-            color: #333;
-        }
-
-        .status-pending {
-            background: #ad6721;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            display: inline-block;
-        }
-
-        .status-not-verified {
-            background: #e6061d;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            display: inline-block;
+        .verify-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(21, 152, 149, 0.2);
         }
 
         .footer {
             text-align: center;
             margin-top: 20px;
+            color: var(--secondary-color);
             font-size: 0.9em;
-            color: wheat;
         }
 
-        .open-modal-btn {
-
-
-            
-            /*margin-top: 20px;*/
-            
-
-            background: linear-gradient(135deg, greenyellow, green);
-            color: black;
-            font-size: 1.0em;
-            padding: 8px 10px;
-            border-radius: 12px;
-            margin: 10px 0;
-            margin-left: 5%;
-            font-weight: bold;
-            width: 90%;
-            border: none;
-            cursor: pointer;
-        }
-
-        .confirm-btn:hover {
-            background: #00b34a;
-        }
-
-        /**************************************/
-        .overlay {
+        .modal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.5);
             display: none;
             justify-content: center;
             align-items: center;
-            z-index: 1;
+            z-index: 1000;
         }
 
-        .modal {
-            background: linear-gradient(135deg, #555ab1, #070930);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .modal-content {
+            background-color: white;
+            border-radius: 16px;
             width: 90%;
             max-width: 400px;
+            padding: 30px;
+            text-align: center;
             position: relative;
         }
 
-        .close-btn {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: transparent;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+        .modal-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
         }
 
-        p {
+        .modal-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-top: -30px;
+            background-color: var(--primary-color);
             color: white;
-            margin-bottom: 1.5rem;
-            line-height: 1.5;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            font-size: 1rem;
-            align-items: center;
-            align-self: center;
             text-align: center;
             align-content: center;
+            margin-left: 95%;
+            font-size: 1.5em;
+            font-weight: bolder;            
         }
 
-        .verify-btn {
-            background: linear-gradient(135deg, greenyellow, green);
-            color: #070930;
+        .modal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(21, 152, 149, 0.2);
+        }
+
+        .modal-label {
             font-size: 1.2em;
-            padding: 12px 20px;
-            border-radius: 52px;
-            margin: 10px 0;
-            margin-left: 10%;
-            font-weight: bold;
-            width: 80%;
-            border: none;
-            cursor: pointer;
-            transition: background 0.2s;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
-        .verify-btnn {
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #E0E0E0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            resize: none;
+        }
+
+        .modal-verify-btn {
+            width: 100%;
+            padding: 14px;
             background: linear-gradient(135deg, greenyellow, green);
-            color: #070930;
-            font-size: 0.8em;
-            padding: 12px 20px;
-            border-radius: 52px;
-            /*margin: 10px 0;*/
-            margin-left: 35%;
-            font-weight: bold;
-            width: 60%;
+            color: white;
             border: none;
+            border-radius: 8px;
             cursor: pointer;
-            /*transition: background 0.2s;*/
+            font-weight: 600;
         }
 
-        .verify-btn:hover {
-            background: linear-gradient(135deg, green, greenyellow);
-        }
-
-        .message {
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
             display: none;
-            margin-top: 1rem;
-            padding: 0.8rem;
-            border-radius: 6px;
-            text-align: center;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
         }
 
-        .success {
-            background: #e8f5e9;
-            color: #2e7d32;
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid white;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
         }
 
-        .error {
-            background: #ffebee;
-            color: #c62828;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-<h3>.</h3>
-<div class="loan-messages">
-    <h4 id="scrollmsg" style="background: linear-gradient(135deg, rgb(255, 255, 255), white); color: #070930;" >🔊     User 0724***689 loaned KES 8,390... 2 mins ago</h4>
-</div>
-    <div class="loan-message">
-    <!--h4 id="scrollmsg" style="background: linear-gradient(135deg, rgb(255, 255, 255), white); color: #070930;" >User 0724***689 loaned KES 8,390... 2 mins ago</h4-->
-        <h1 style="color: greenyellow;"> ACCOUNT SAVINGS </h1>
-        <h5 style="color: rgb(253, 252, 252);">Dear <strong style="font-weight: bolder; color: #00c853;" id="usernames">Customer,</strong> In compliance with the Kenya Financial Services Authority (KFSA) regarding credit and savings regulations, FLEX BS SOLUTIONS requires you to deposit a minimum savings amount of Ksh 150 to your Inua Loans account, withdrawable exclusively upon successful completion of your first loan repayment cycle.</h5>
+    <div class="loading-overlay">
+        <div class="spinner"></div>
     </div>
 
-    <div class="loan-tabless">
-        <div>
-            <div class="labels" ><span style="margin-left: 5%;"><strong>How to save to your Inua Loans A/C:</strong></span></div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
+    <div class="loan-container">
+        <div class="loan-header">
+            <h1> Mkopo Chapchap</h1>
         </div>
-        <div>
-            <div class="labels" >Go to M~Pesa : <span style="margin-left: 5.5%;"> <strong>M~pesa</strong></span></div>
-            <!--div class="labels" id="user-name"></div-->
+
+        <div class="recent-loans" id="recentLoansText">
+            🔊 0704***981 Loaned: KES 9,930
         </div>
-        <div>
-            <div class="labels" >Lipa na M~Pesa :<span style="margin-left: 3%;"> <strong>Buy Goods & Services</strong></span></div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
+
+        <div class="savings-info">
+            <h2 style="color: var(--primary-color); margin-bottom: 5px; margin-left: 10%;">Account Savings</h2>
+            <p style="font-size: 13px;"> Based on your selected loan amount of <strong id="limit">Ksh 7,000</strong>, FLEX BS SOLUTIONS requires you to save <strong id="savingsamount">Ksh 150</strong> (Selected Savings Plan) to your  Mkopo Chapchap account. Your savings will be withdrawable exclusively upon successful completion of your first loan repayment cycle.</p>
         </div>
-        <div>
-            <div class="labels" >Enter Till Number :<span style="margin-left: 2%;"> <strong>4098264</strong></span></div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
-        </div>
-        <div>
-            <div class="labels" >
-                <button class="verify-btnn" onclick="copyTillNumber()" id="copytill">CLICK TO COPY TILL</button>
+
+        <div class="savings-steps">
+            <div class="savings-step">
+                <div class="step-number">1</div>
+                <div class="step-details">
+                    Open <strong>M-Pesa</strong> on your phone
+                </div>
             </div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
-        </div>
-        <div>
-            <div class="labels" >Enter Amount :<span style="margin-left: 13%;"> <strong>Ksh 150</strong></span></div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
-        </div>
-        <div>
-            <div class="labels" >Complete Payment :<span style="margin-left: 3%;"> <strong>Enter M~Pesa Pin</strong></span></div>
-            <!--div class="labels" id="user-name">Wei bwana</div-->
-        </div>
+            <div class="savings-step">
+                <div class="step-number">2</div>
+                <div class="step-details">
+                    Select <strong>Buy Goods & Services</strong>
+                </div>
+            </div>
+            <div class="savings-step">
+                <div class="step-number">3</div>
+                <div class="step-details">
+                    Enter Till Number: <strong>4098264</strong>
+                </div>
+            </div>
+            <div class="savings-step">
+                <div class="step-number">4</div>
+                <div class="step-details">
+                    Enter Amount: <strong id="saveamount">KES 150</strong>
+                </div>
+            </div>
+            <button class="copy-till-btn" onclick="copyTillNumber()" id="tillno">Copy Till Number</button>
+        </div>        
 
-        <button class="open-modal-btn" onclick="goToSecondPage()">Verify Payment to Initiate Loan Disbursement</button>
-    </div>
+        <button class="verify-button" onclick="openVerificationModal()">Verify Payment</button>
 
-    <!---------------------------------------------------------------------------->
-    <div class="card">
-        <p id="paragraph"></p>
-    </div>
-    <div class="overlay">
-        <div class="modal">
-            <button class="close-btn" onclick="closeModals()">&times;</button>
-            <h2>Verify Payments</h2>
-            <p>Copy the entire confirmation message you received from M-PESA after making payments and paste in the text field below then click verify button</p>
-            
-            <textarea 
-                class="input-field" 
-                placeholder="Paste M-PESA Message Here"
-                rows="4"
-            ></textarea>
-            
-            <button class="verify-btn" onclick="verifyTransaction()">VERIFY</button>
-            
-            <div id="message" class="message"></div>
+        <div class="footer">
+            ©  Mkopo Chapchap 2024 | Regulated by KFSA
         </div>
     </div>
-    <!---------------------------------------------------------------------------->
 
-<!--/div-->
-
-    <div class="footer">
-        © Inua Loans 2024
+    <div class="modal" id="verificationModal">
+        <div class="modal-content">
+            <button class="modal-button" onclick="closeVerificationModal()">X</button>
+            <img src="assets/mpesa.png" alt="Verification" class="modal-image">
+            <div class="modal-label">Verify Your Payment</div>
+            <p style="font-size: 12px; text-align: left; margin-bottom: 15px;">Copy the entire confirmation message you received from M-PESA after making payments and paste in the text field below then click verify.</p>
+            <textarea class="modal-input" rows="4" placeholder="Paste M-PESA confirmation message here"></textarea>
+            <button class="modal-verify-btn" onclick="verifyTransaction()">Verify Transaction Message</button>
+        </div>
     </div>
 
     <script>
-        const name = localStorage.getItem("name") || "John Doe";
-        document.getElementById("usernames").textContent = name + ", ";
-        const openModalBtn = document.querySelector('.open-modal-btn');
-        const overlay = document.querySelector('.overlay');
-        const modal = document.querySelector('.modal');
-        const closeBtn = document.querySelector('.close-btn');
+        let saveamount = parseFloat(localStorage.getItem('saveamount'));
+        let saveamounts = document.getElementById('saveamount');
+        let savingsamount = document.getElementById('savingsamount');
+        savingsamount.textContent = "Ksh " + saveamount.toFixed(2);
+        saveamounts.textContent = "Ksh " + saveamount.toFixed(2);
 
-        openModalBtn.addEventListener('click', () => {
-            overlay.style.display = 'flex';
-            modal.style.display = 'block';
-        });
+        let loanamount = document.getElementById('limit');
+        let lims = 0.00;
+        lims = parseFloat(localStorage.getItem('limit')); 
+        console.log(lims);
+        loanamount.textContent = "Ksh " + lims.toFixed(2);      
+        const recentLoansTexts = [
+            "🔊 0727***890 Loaned: KES 6,495",
+            "🔊 0718***732 Loaned: KES 5,100",
+            "🔊 0710***004 Loaned: KES 4,050",
+            "🔊 0721***111 Loaned: KES 9,120",
+            "🔊 0714***112 Loaned: KES 7,620",
+            "🔊 0708***711 Loaned: KES 8,105",
+            "🔊 0797***288 Loaned: KES 7,115",
+            "🔊 0719***101 Loaned: KES 4,930"
+        ];
+        let currentLoanTextIndex = 0;
 
-        closeBtn.addEventListener('click', closeModals);
-        //overlay.addEventListener('click', closeModal);
-
-        function closeModal() {
-            overlay.style.display = 'none';
-            modal.style.display = 'none';
-            window.location.href = 'reviewpage.html';
-            localStorage.setItem('lnapplied', 'true');
+        function updateRecentLoansText() {
+            const recentLoansText = document.getElementById('recentLoansText');
+            recentLoansText.textContent = recentLoansTexts[currentLoanTextIndex];
+            currentLoanTextIndex = (currentLoanTextIndex + 1) % recentLoansTexts.length;
         }
 
-        function closeModals() {
-            overlay.style.display = 'none';
-            modal.style.display = 'none';
-            //window.location.href = 'reviewpage.html';
+        setInterval(updateRecentLoansText, 3000);
+
+        function copyTillNumber() {
+            const tillNumber = '4098264';
+            navigator.clipboard.writeText(tillNumber).then(() => {
+                //alert('Till number copied to clipboard!');
+                let tillno = document.getElementById('tillno');
+                tillno.textContent = "Till Number Copied";
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        const loadingOverlay = document.querySelector('.loading-overlay');
+
+        function showLoading() {
+        loadingOverlay.style.display = 'flex';
+        }
+
+        function hideLoading() {
+        loadingOverlay.style.display = 'none';
+        }
+
+        function openVerificationModal() {
+
+            showLoading();
+        setTimeout(() => {
+            document.getElementById('verificationModal').style.display = 'flex';
+            hideLoading();
+        }, 2000);            
+        }
+
+        function closeVerificationModal() {
+            document.getElementById('verificationModal').style.display = 'none';        
         }
 
         function verifyTransaction() {
-            const input = document.querySelector('.input-field').value;
-            const messageDiv = document.getElementById('message');
-            
-            messageDiv.style.display = 'block';
-            
+            const input = document.querySelector('.modal-input').value;
             const name = "FLEX BS SOLUTIONS";
             
-            if ((input.trim().length > 0) &&(input.includes(name))) {
-                messageDiv.className = 'message success';
-                messageDiv.textContent = 'Transaction verification successful!';
-                closeModal();
+            if ((input.trim().length > 0) && (input.includes(name))) {
+                document.getElementById('verificationModal').style.display = 'none';
+                showLoading();
+        setTimeout(() => {
+            localStorage.setItem('loanapplied','loanapplied');
+            window.location.href = 'reviewpage.html';
+            hideLoading();
+        }, 2000);                  
             } else {
-                messageDiv.className = 'message error';
-                messageDiv.textContent = 'Please enter a valid message';
+                alert('Please enter a valid confirmation message');
             }
         }
-
-        function copyTillNumber() {
-    const tillNumber = '4098264';
-    navigator.clipboard.writeText(tillNumber).then(() => {
-        document.getElementById('copytill').innerText = "Till number copied!"
-        document.getElementById('copytill').style.color = 'black';
-        showToast("Till number copied to clipboard");
-    }).catch(err => {
-        console.error('Failed to copy text: ', err);
-    });
-}
     </script>
-    <!------------------------------>
-
-    <script>
-
-
-        window.onload = function () {
-            setTimeout(() => {
-               // if (!hasSeenInstallPrompt) {
-                //scrollmsg.textContent = "`";
-               // }
-            //}, 2200); 
-        // Countdown Timer
-        let timeLeft = 1; // Countdown starting from 5 seconds
-        const scrollmsg = document.getElementById('scrollmsg');
-        //const contin = document.getElementById('continueBtn');
-
-        function updateTimer() {
-            //scrollmsg.textContent = "";
-            if (timeLeft >= 16) {
-                clearInterval(timerInterval);
-                // Optionally disable buttons or change state after countdown ends
-                scrollmsg.textContent = "✔ Approved";
-                //contin.style.display = 'block';
-                //contin.display = ;          
-                
-            } else {   
-                setTimeout(() => {
-               // if (!hasSeenInstallPrompt) {
-                scrollmsg.textContent = "`";
-               // }
-            }, 2200); 
-
-                timeLeft++;                
-                if (timeLeft == 2){
-                    scrollmsg.textContent = "🔊     User 0724***689 loaned KES 8,390... 2 mins ago";
-                } else if (timeLeft == 3) {
-                    scrollmsg.textContent = "🔊     User 0701***111 loaned KES 8,500... 7 mins ago";
-                } else if (timeLeft == 4) {
-                    scrollmsg.textContent = "🔊     User 0745***122 loaned KES 6,495... 36 mins ago";
-                } else if (timeLeft == 5) {
-                    scrollmsg.textContent = "🔊     User 0708***343 loaned KES 4,890... 4 mins ago";
-                } else if (timeLeft == 6) {
-                    scrollmsg.textContent = "🔊     User 0711***602 loaned KES 6,000... 5 mins ago";
-                } else if (timeLeft == 7) {
-                    scrollmsg.textContent = "🔊     User 0797***630 loaned KES 6,090... 21 mins ago";
-                } else if (timeLeft == 8) {
-                    scrollmsg.textContent = "🔊     User 0700***091 loaned KES 15,050... 14 mins ago";
-                } else if (timeLeft == 9) {
-                    scrollmsg.textContent = "🔊     User 0711***368 loaned KES 11,300... 11 mins ago";
-                } else if (timeLeft == 10) {
-                    scrollmsg.textContent = "🔊     User 0720***142 loaned KES 9,500... 27 mins ago";
-                } else if (timeLeft == 11) {
-                    scrollmsg.textContent = "🔊     User 0710***177 loaned KES 6,400... 1 min ago";
-                } else if (timeLeft == 12) {
-                    scrollmsg.textContent = "🔊     User 0794***081 loaned KES 5,005... 8 mins ago";
-                } else if (timeLeft == 13) {
-                    scrollmsg.textContent = "🔊     User 0705***699 loaned KES 7,000... 30 mins ago";
-                } else if (timeLeft == 14) {
-                    scrollmsg.textContent = "🔊     User 0724***004 loaned KES 7,050... 12 mins ago";
-                } else if (timeLeft == 15) {
-                    scrollmsg.textContent = "🔊     User 0710***831 loaned KES 5,390... 23 mins ago";
-                    timeLeft = 0;
-                }
-                
-            }
-            //scrollmsg.textContent = "";
-        }
-        scrollmsg.textContent = "";
-        const timerInterval = setInterval(updateTimer, 3800);
-    }, 2000);
-        }
-        
-    </script>
-    <!--script src="loan-details.js"></script-->
-    <!--script src="index.js"></script-->
 </body>
 </html>

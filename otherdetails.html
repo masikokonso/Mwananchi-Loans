@@ -3,21 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mkopo Chapchap - Loan Application</title>
+    <title>Mwananchi Credit - Loan Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #1A5F7A;
+            --secondary-color: #159895;
+            --background-color: #F8F9FA;
+            --text-color: #333;
+            --accent-color: #57C5B6;
+            --light-accent: #9BE8D8;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--background-color) 0%, #E9ECEF 100%);
+            line-height: 1.6;
+            color: var(--text-color);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            color: #2d3748;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        .loan-intro {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .loan-intro h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .loan-intro p {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            max-width: 500px;
+        }
+
+        .registration-container {
+            flex: 1;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.07);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .registration-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header h3 {
+            color: var(--secondary-color);
+            font-weight: 300;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .form-group input, 
+        .form-group select {
+            padding: 12px;
+            border: 1.5px solid #E0E0E0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(21, 152, 149, 0.2);
+        }
+
+        .referee-section {
+            /*background-color: var(--light-accent);*/
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .referee-title {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(21, 152, 149, 0.2);
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--secondary-color);
+            font-size: 0.8em;
+        }
+
+        .disclaimer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: var(--secondary-color);
+        }
+
+        .disclaimer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .loan-intro, .registration-container {
+                width: 100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .loading-overlay {
@@ -26,7 +216,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0,0,0,0.5);
             display: none;
             justify-content: center;
             align-items: center;
@@ -36,8 +226,8 @@
         .spinner {
             width: 50px;
             height: 50px;
-            border: 4px solid #fff;
-            border-top: 4px solid #4776E6;
+            border: 4px solid white;
+            border-top: 4px solid var(--primary-color);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -46,121 +236,6 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-
-        .header {
-            text-align: center;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(5px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .loan-panel {
-            flex: 1;
-            max-width: 800px;
-            margin: 3rem auto;
-            padding: 2.5rem;
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            color: #2c5282;
-            margin: 2rem 0 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #2d3748;
-            font-weight: 500;
-        }
-
-        .form-group input, 
-        .form-group select, 
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-group input:focus, 
-        .form-group select:focus, 
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #2c5282;
-            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.1);
-        }
-
-        .form-row {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-row .form-group {
-            flex: 1;
-            margin-bottom: 0;
-        }
-
-        .guarantor-section {
-            padding: 1.5rem;
-            background: #f7fafc;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-        }
-
-        .submit-button {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(44, 82, 130, 0.3);
-        }
-
-        .submit-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(44, 82, 130, 0.4);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            background: #2d3748;
-            color: white;
-            margin-top: auto;
-        }
-
-        @media (max-width: 768px) {
-            .loan-panel {
-                margin: 1.5rem;
-                padding: 1.5rem;
-            }
-            .form-row {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-        }
     </style>
 </head>
 <body>
@@ -168,207 +243,156 @@
         <div class="spinner"></div>
     </div>
 
-    <header class="header">
-        <h1 style="color: #2c5282; font-size: 2rem;">Mkopo Chapchap</h1>
-    </header>
+    <div class="container">
+        <div class="loan-intro">
+            <h1></h1>
+            <p></p>
+        </div>
 
-    <main class="loan-panel">
-        <h1 class="section-title">Loan Application Details</h1>
-        
-        <form id="loan-form" onsubmit="handleLoanSubmit(event)">
-            <!-- Loan Details Section -->
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="loanAmount">Loan Amount (KSH)</label>
-                    <input type="number" id="loanAmount" name="loanAmount" min="1000" max="1000000" required>
-                </div>
-                <div class="form-group">
-                    <label for="loanTerm">Loan Term (Months)</label>
-                    <select id="loanTerm" name="loanTerm" required>
-                        <option value="">Select term</option>
-                        <option value="3">3 months</option>
-                        <option value="6">6 months</option>
-                        <option value="12">12 months</option>
-                        <option value="24">24 months</option>
-                    </select>
-                </div>
+        <div class="registration-container">
+            <div class="header">
+                <h2>Comprehensive Loan Application</h2>
+                <h3></h3>
             </div>
 
-            <div class="form-group">
-                <label for="loanPurpose">Purpose of Loan</label>
-                <select id="loanPurpose" name="loanPurpose" required>
-                    <option value="">Select purpose</option>
-                    <option value="business">Business Expansion</option>
-                    <option value="education">Education</option>
-                    <option value="medical">Medical Expenses</option>
-                    <option value="emergency">Emergency</option>
-                    <option value="other">Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="purposeDescription">Detailed Purpose Description</label>
-                <textarea id="purposeDescription" name="purposeDescription" rows="3" required></textarea>
-            </div>
-
-            <!-- Guarantor Details Section -->
-            <h2 class="section-title">Guarantor Details</h2>
-            <div class="guarantor-section">
-                <div class="form-row">
+            <form id="loanForms">
+                <div class="form-grid">
                     <div class="form-group">
-                        <label for="guarantor1FirstName">First Name</label>
-                        <input type="text" id="guarantor1FirstName" name="guarantor1FirstName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="guarantor1LastName">Last Name</label>
-                        <input type="text" id="guarantor1LastName" name="guarantor1LastName" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="guarantor1Id">National ID Number</label>
-                    <input type="text" id="guarantor1Id" name="guarantor1Id" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="guarantor1Phone">Phone Number</label>
-                    <input type="tel" id="guarantor1Phone" name="guarantor1Phone" placeholder="e.g.,0712345678" required>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="guarantor1Relation">Relationship to Applicant</label>
-                        <select id="guarantor1Relation" name="guarantor1Relation" required>
-                            <option value="">Select relationship</option>
-                            <option value="family">Family Member</option>
-                            <option value="friend">Friend</option>
-                            <option value="colleague">Colleague</option>
-                            <option value="other">Other</option>
+                        <label for="education">Level of Education</label>
+                        <select id="education" required>
+                            <option value="" disabled selected>Select Education Level</option>                    
+                            <option value="Secondary and High School">Secondary and High School</option>                    
+                            <option value="Diploma and Certificate">Diploma and Certificate</option>
+                            <option value="Bachelor Degree">Bachelor Degree</option>
+                            <option value="Master Degree">Master Degree</option>
+                            <option value="PHD Degree">PHD Degree</option>
                         </select>
                     </div>
+
                     <div class="form-group">
-                        <label for="guarantor1Income">Monthly Income (KSH)</label>
-                        <input type="number" id="guarantor1Income" name="guarantor1Income" min="0" required>
+                        <label for="employment">Employment Status</label>
+                        <select id="employment" required>
+                            <option value="" disabled selected>Select Employment</option>                    
+                            <option value="Student">Student</option>
+                            <option value="Working">Working</option>                  
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Self-employed">Self-employed</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Income">Monthly Income</label>
+                        <select id="Income" required>
+                            <option value="" disabled selected>Select Income Range</option>                    
+                            <option value="0-10000">0 - 10,000</option>
+                            <option value="10000-25000">10,000 - 25,000</option>                  
+                            <option value="25000-35000">25,000 - 35,000</option>
+                            <option value="35000-45000">35,000 - 45,000</option>
+                            <option value="50000+">50,000 +</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="LoanPurpose">Loan Purpose</label>
+                        <select id="LoanPurpose" required>
+                            <option value="" disabled selected>Select Loan Purpose</option>                    
+                            <option value="Personal Expense">Personal Expense</option>
+                            <option value="Business Loan">Business Loan</option>                  
+                            <option value="Emergency Loan">Emergency Loan</option>
+                            <option value="Student Loan">Student Loan</option>
+                        </select>
                     </div>
                 </div>
-            </div>
 
-            <button type="submit" class="submit-button">Submit Loan Application</button>
-        </form>
-    </main>
+                <div class="referee-section">
+                    <div class="referee-title">Referee Details *</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="Refname">Referee Name</label>
+                            <input id="Refname" placeholder="Full Name" required>
+                        </div>
 
-    <footer class="footer">
-        <p>&copy; 2025 Mkopo Chapchap. Licensed by Central Bank of Kenya.</p>
+                        <div class="form-group">
+                            <label for="Refphone">Referee Phone Number</label>
+                            <input id="Refphone" placeholder="Phone Number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Relationship">Relationship</label>
+                            <select id="Relationship" required>
+                                <option value="" disabled selected>Select Relationship</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Brother">Brother</option>
+                                <option value="Sister">Sister</option>
+                                <option value="Friend">Friend</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Details</button>
+            </form>
+
+            <p class="note">No CRB Check • No Guarantors • Disbursed to MPESA • No Paperwork</p>
+
+            <p class="disclaimer">
+                By submitting you confirm that you accept the <a href="#">Terms and Conditions</a> and
+                <a href="#">Privacy Policy</a>.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Mwananchi Credit. Empowering Financial Freedom | <a href="#">Home</a> | <a href="#">Contact</a></p>
     </footer>
 
     <script>
-    function showLoading() {
-        document.querySelector('.loading-overlay').style.display = 'flex';
-    }
+        document.getElementById("loanForms").addEventListener("submit", function (e) {
+            e.preventDefault();
 
-    function hideLoading() {
-        document.querySelector('.loading-overlay').style.display = 'none';
-    }
+            const education = document.getElementById("education").value;
+            const employment = document.getElementById("employment").value;
+            const Income = document.getElementById("Income").value;
+            const LoanPurpose = document.getElementById("LoanPurpose").value;
+            const Refname = document.getElementById("Refname").value;
+            const Refphone = document.getElementById("Refphone").value;
+            const Relationship = document.getElementById("Relationship").value;
 
-    function handleLoanSubmit(event) {
-        event.preventDefault();
-        
-        showLoading();
-        
-        const formData = new FormData(event.target);
-        const data = Object.fromEntries(formData.entries());
-        
-        if (!validateLoanApplication(data)) {
-            hideLoading();
-            return;
-        }
+            if (!education || !employment || !Income || !LoanPurpose || !Refname || !Refphone || !Relationship) {
+                alert("Please fill in all fields before submitting.");
+                return;
+            }
 
-        try {
+            localStorage.setItem("educate", education);
+            localStorage.setItem("employ", employment);
+            localStorage.setItem("income", Income);
+            localStorage.setItem("loanPurpose", LoanPurpose);
+            localStorage.setItem("refName", Refname);
+            localStorage.setItem("refPhone", Refphone);
+            localStorage.setItem("relationship", Relationship);
+            localStorage.setItem('visited', 'true');
+
+            const loadingOverlay = document.querySelector('.loading-overlay');
+            //localStorage.clear();
+
+            function showLoading() {
+            loadingOverlay.style.display = 'flex';
+            }
+
+            function hideLoading() {
+            loadingOverlay.style.display = 'none';
+            }
+
+            showLoading();
             setTimeout(() => {
-                const loanDetails = calculateLoanDetails(data);
-                
-                const currentUserId = localStorage.getItem('mkopo_current_user');
-                if (!currentUserId) {
-                    hideLoading();
-                    alert('Please sign up or log in first');
-                    window.location.href = 'index.html';
-                    return;
-                }
+              window.location.href = 'eligibilitycheck.html';
+              hideLoading();
+          }, 2000);
 
-                const loanApplication = {
-                    ...data,
-                    ...loanDetails,
-                    applicationId: generateApplicationId(),
-                    userId: currentUserId,
-                    status: 'pending',
-                    timestamp: new Date().toISOString()
-                };
-
-                const existingApplications = JSON.parse(localStorage.getItem('mkopo_loan_applications')) || [];
-                existingApplications.push(loanApplication);
-                localStorage.setItem('mkopo_loan_applications', JSON.stringify(existingApplications));
-
-                localStorage.setItem('mkopo_current_application', loanApplication.applicationId);
-
-                console.log('Loan application saved:', loanApplication);
-                hideLoading();
-                window.location.href = 'activationpage.html';
-            }, 1500);
-        } catch (error) {
-            console.error('Error saving loan application:', error);
-            hideLoading();
-            alert('There was an error saving your application. Please try again.');
-        }
-    }
-
-    function validateLoanApplication(data) {
-        if (data.loanAmount < 1000 || data.loanAmount > 1000000) {
-            alert('Loan amount must be between KSH 1,000 and KSH 1,000,000');
-            return false;
-        }
-
-        if (!data.guarantor1Phone.startsWith('0')) {
-            alert('Please enter valid Kenyan phone numbers starting with +254');
-            return false;
-        }
-
-        if (parseInt(data.guarantor1Income) < 1000) {
-            alert('Guarantor monthly income must be at least KSH 1,000');
-            return false;
-        }
-
-        return true;
-    }
-
-    function calculateLoanDetails(data) {
-        const principal = parseFloat(data.loanAmount);
-        const months = parseInt(data.loanTerm);
-        const annualRate = 0.15;
-        const monthlyRate = annualRate / 12;
-        
-        const monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / 
-                              (Math.pow(1 + monthlyRate, months) - 1);
-        
-        return {
-            monthlyPayment: monthlyPayment.toFixed(2),
-            totalRepayment: (monthlyPayment * months).toFixed(2),
-            interestRate: annualRate,
-            approvalChance: calculateApprovalChance(data)
-        };
-    }
-
-    function calculateApprovalChance(data) {
-        const guarantorIncome = parseInt(data.guarantor1Income);
-        const loanAmount = parseInt(data.loanAmount);
-        
-        if (guarantorIncome > loanAmount * 4) return 'High';
-        if (guarantorIncome > loanAmount * 2) return 'Medium';
-        return 'Low';
-    }
-
-    function generateApplicationId() {
-        return 'loan_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-    }
+            
+        });
     </script>
 </body>
 </html>

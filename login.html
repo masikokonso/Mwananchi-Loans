@@ -29,7 +29,7 @@
             width: 50px;
             height: 50px;
             border: 4px solid #fff;
-            border-top: 4px solid #4776E6;
+            border-top: 4px solid #1A5F7A;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -43,8 +43,8 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            color: #2d3748;
+            background: linear-gradient(135deg, #F8F9FA 0%, #E2E8F0 100%);
+            color: #333;
         }
 
         .header {
@@ -79,9 +79,10 @@
 
         .login-title {
             font-size: 2rem;
-            color: #2c5282;
+            color: #1A5F7A;
             margin-bottom: 1.5rem;
             text-align: center;
+            margin-top: 10%;
         }
 
         .form-group {
@@ -91,7 +92,7 @@
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
-            color: #2d3748;
+            color: #333;
             font-weight: 500;
         }
 
@@ -106,8 +107,8 @@
 
         .form-group input:focus {
             outline: none;
-            border-color: #2c5282;
-            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.2);
+            border-color: #1A5F7A;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.2);
         }
 
         .forgot-password {
@@ -116,7 +117,7 @@
         }
 
         .forgot-password a {
-            color: #2c5282;
+            color: #1A5F7A;
             text-decoration: none;
             font-size: 0.9rem;
         }
@@ -125,7 +126,7 @@
             display: block;
             width: 100%;
             padding: 1rem;
-            background: linear-gradient(135deg, #2c5282 0%, #2b6cb0 100%);
+            background: linear-gradient(135deg, #1A5F7A 0%, #159895 100%);
             color: white;
             border: none;
             border-radius: 8px;
@@ -133,26 +134,26 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(44, 82, 130, 0.3);
+            box-shadow: 0 4px 15px rgba(26, 95, 122, 0.3);
             margin-bottom: 1rem;
         }
 
         .login-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(44, 82, 130, 0.4);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.4);
         }
 
         .signup-link {
             text-align: center;
             padding: 1rem;
-            background: rgba(237, 242, 247, 0.7);
+            background: #159895;
             border-radius: 8px;
             margin-top: 1.5rem;
             cursor: pointer;
         }
 
         .signup-link a {
-            color: #2c5282;
+            color: white;
             text-decoration: none;
             font-weight: 600;
         }
@@ -160,7 +161,7 @@
         .footer {
             text-align: center;
             padding: 2rem;
-            background: #2d3748;
+            background: #1A5F7A;
             color: white;
             margin-top: auto;
         }
@@ -181,17 +182,17 @@
         <div class="spinner"></div>
     </div>
 
-    <header class="header">
+    <!--header class="header">
         <svg viewBox="0 0 200 80" width="200" height="80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M100 10 L160 30 L160 60 L100 75 L40 60 L40 30 Z" fill="#2c5282" />
-            <path d="M100 15 L150 32 L150 58 L100 70 L50 58 L50 32 Z" fill="#3182ce" />
+            <path d="M100 10 L160 30 L160 60 L100 75 L40 60 L40 30 Z" fill="#1A5F7A" />
+            <path d="M100 15 L150 32 L150 58 L100 70 L50 58 L50 32 Z" fill="#159895" />
             <path d="M90 30 L110 30 L110 32 L100 32 L100 40 L110 40 C110 50 90 50 90 40 L90 35 M100 48 L100 52" 
                   stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/>
             <path d="M85 60 L115 45" stroke="white" stroke-width="3"/>
             <path d="M110 40 L118 43 L115 50" fill="none" stroke="white" stroke-width="3"/>
             <text x="100" y="25" font-family="Arial" font-size="8" fill="white" text-anchor="middle" font-weight="bold">SECURELEND</text>
         </svg>
-    </header>
+    </header-->
 
     <main class="login-panel">
         <h1 class="login-title">Welcome Back</h1>
@@ -239,7 +240,7 @@
                 loginButton.innerHTML = 'Log In';
                 loginButton.style.opacity = '1';
                 loadingOverlay.style.display = 'none';
-                window.location.href = 'dashboard.html';
+                window.location.href = 'savings.html';
             }, 2000);
         });
 

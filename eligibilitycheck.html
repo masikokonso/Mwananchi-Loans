@@ -3,189 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authorization</title>
+    <title>Loan Authorization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        :root {
+            --primary-color: #1A5F7A;
+            --secondary-color: #159895;
+            --background-color: #F8F9FA;
+            --text-color: #333;
+            --accent-color: #57C5B6;
+            --light-accent: #9BE8D8;
+        }
+
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--background-color) 0%, #E9ECEF 100%);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background-color: #555ab1;
-            text-align: center;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 400px;
-            background: linear-gradient(135deg, #555ab1, #070930);
+            min-height: 100vh;
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 80%;
+            color: var(--text-color);
+            line-height: 1.6;
         }
 
-        h1 {
-            font-weight: bold;
-            font-size: 2em;
-            margin-bottom: 20px;
+        .authorization-container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.07);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .authorization-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .gif-container {
+            margin: 25px 0;
         }
 
         .gif-container img {
-            max-width: 20%;
+            max-width: 80px;
             height: auto;
-            border-radius: 8px;
+            border-radius: 12px;
+            /*background: transparent;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);*/
         }
 
         .timer {
             font-size: 1.1em;
-            margin-top: 10px;
-            color: #333;
+            color: var(--secondary-color);
+            margin: 15px 0;
+            font-weight: 600;
         }
 
-        .waiting-label {
-            margin-top: 20px;
-            font-size: 1.2em;
-            color: #555;
+        .status-message {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 20px;
         }
 
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            justify-content: space-between;
+        .continue-btn {
             width: 100%;
-        }
-
-        button {
-            padding: 10px 20px;
-            font-size: 1em;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            background: linear-gradient(135deg, #6b73ff, #000dff);
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
             color: white;
-            transition: background-color 0.3s;
-            align-items: center;
-            align-self: center;
-            align-content: center;
-            margin-left: 15%;
-            width: 70%;
-            display: none;            
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        button:hover {
-            background: linear-gradient(135deg, #888bbf, #383eb2);
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(21, 152, 149, 0.2);
         }
 
-        button:active {
-            background-color: #3e8e41;
+        @media (max-width: 600px) {
+            .authorization-container {
+                padding: 25px;
+                max-width: 95%;
+            }
         }
     </style>
 </head>
 <body>
-
-    <div class="container">
-        <h1 style="color: white;" id="wait">Please wait...</h1>
+    <div class="authorization-container">
+        <div class="header">
+            <h1>Loan Eligibility</h1>
+        </div>
         
-        <!-- GIF Display -->
         <div class="gif-container">
-            <img src="assets/pro.gif" alt="Authorization GIF" id="gifcontent">
+            <img id="gifcontent" src="assets/pro.gif" alt="Authorization Process">
         </div>
 
-        <!-- Please Wait Label -->
-        <!--div class="waiting-label">Please wait:</div-->
+        <div id="timer" class="timer">Requesting verification...</div>
 
-        <!-- Countdown Timer -->
-        <div id="timer" class="timer" style="color: #3e8e;">Requesting ...</div>
-
-        <!-- Buttons -->
-        <!--div class="buttons">
-            <button id="cancelBtn">Apply</button>
-        </div-->
-
-        <h4 style="color: white;" id="eligibilitylbl">The system is evaluating your loan eligibility and limit.</h4>
-
-        <div class="buttons">
-            <button id="continueBtn" onclick="nextpage()">Check limit</button>
+        <div id="eligibilitylbl" class="status-message">
+            The system is evaluating your loan eligibility and limit.
         </div>
+
+        <button id="continueBtn" class="continue-btn" onclick="nextpage()" style="display: none;">
+            Check Loan Limit
+        </button>
     </div>
 
     <script>
-        const contin = document.getElementById('continueBtn');
-        const wait = document.getElementById('wait');
-        const eligibilitylbl = document.getElementById('eligibilitylbl');
-        const gifcontent = document.getElementById('gifcontent');
+        const continueBtn = document.getElementById('continueBtn');
+        const gifContent = document.getElementById('gifcontent');
         const timerElement = document.getElementById('timer');
-                function nextpage() {
-//if (localStorage.getItem('lnapplied') === 'true'){
-  //  window.location.href = 'reviewpage.html';
-//} else if (localStorage.getItem('visited') === 'true') {
-    // Redirect to second page
-    //localStorage.clear();
+        const eligibilityLabel = document.getElementById('eligibilitylbl');
 
-    contin.style.display = 'none';
-    wait.style.color = "transparent";
-    eligibilitylbl.style.color = "transparent";    
-    timerElement.textContent = "Checking and calculating limit...";
-    //gifcontent.style.display = 'block';
-    gifcontent.src = "assets/process.gif";
-    setTimeout(() => {
-               // if (!hasSeenInstallPrompt) {
-    window.location.href = 'upplication-details.html';
-               // }
-            }, 5000);  
-//}
-        }
-
-        // Countdown Timer
-        let timeLeft = 1; // Countdown starting from 5 seconds
-               
+        let timeLeft = 1;
 
         function updateTimer() {
             if (timeLeft >= 11) {
                 clearInterval(timerInterval);
-                // Optionally disable buttons or change state after countdown ends
-                timerElement.textContent = "✔ Approved";
-                contin.style.display = 'block';
-                eligibilitylbl.textContent = "Eligibility Successful. You qualify for a loan!";
-                //gifcontent.style.display = 'none' ;               
-                //contin.display = ;          
-                
+                timerElement.textContent = "✔ Completed Successfully!";
+                continueBtn.style.display = 'block';
+                eligibilityLabel.textContent = "Congratulations! You qualify for a loan.";
             } else {
-                if (timeLeft==5){
-                    timerElement.style.fontSize = '18px';
-                    timerElement.textContent = "Contacting server 47% ...";
-                } else if (timeLeft == 7){
-                timerElement.style.fontSize = '18px';
-                timerElement.textContent = "Contacting server 74% ...";                
-            } else if (timeLeft >= 3){
-                timerElement.style.fontSize = '18px';
-                timerElement.textContent = "Contacting server " + timeLeft + "0% ...";                
-            }
-            timeLeft++;
+                if (timeLeft === 5) {
+                    timerElement.textContent = "Calculating your loan limit: 47%";
+                } else if (timeLeft === 7) {
+                    timerElement.textContent = "Calculating your loan limit: 74%";
+                } else if (timeLeft >= 3) {
+                    timerElement.textContent = `Calculating your loan limit: ${timeLeft}0%`;
+                }
+                timeLeft++;
             }
         }
 
+        function nextpage() {
+            gifContent.src = "assets/process.gif";
+            setTimeout(() => {
+                window.location.href = 'savings.html';
+            }, 5000);
+        }
+
         const timerInterval = setInterval(updateTimer, 1000);
-
-        // Button Event Listeners
-        const cancelBtn = document.getElementById('cancelBtn');
-        const continueBtn = document.getElementById('continueBtn');
-
-        cancelBtn.addEventListener('click', () => {
-            alert('Action canceled');
-        });
-
-        continueBtn.addEventListener('click', () => {
-            alert('Proceeding with the action...');
-        });
     </script>
-
 </body>
 </html>

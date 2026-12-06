@@ -19,8 +19,6 @@ function generateVerificationFee() {
 window.onload = function () {
   const youname = localStorage.getItem("name");
   const youphone = localStorage.getItem("phone");
-  let pwaInstallPopup = document.getElementById('pwa-install-popup');
-  pwaInstallPopup.style.display = 'none';
   //const idNumber = localStorage.getItem("idNumber") || "12345678";
   //const loanType = localStorage.getItem("loanType") || "Education Loan";
 
@@ -49,14 +47,21 @@ function storeLoanDetails() {
   localStorage.setItem("trackingID", trackingID);
 }
 
+const loadingOverlay = document.querySelector('.loading-overlay');
+
+function showLoading() {
+  loadingOverlay.style.display = 'flex';
+  }
+
+  function hideLoading() {
+  loadingOverlay.style.display = 'none';
+  }
+
 function goToSecondPage() {
-  let pwaInstallPopup = document.getElementById('pwa-install-popup');
-  pwaInstallPopup.style.display = 'block';
+
+  showLoading();
   setTimeout(() => {
-             // if (!hasSeenInstallPrompt) {
-              window.location.href = 'Verification.html';
-              pwaInstallPopup.style.display = 'none';
-             // }
-          }, 3000);
-  //window.location.href = 'Verification.html';
+    window.location.href = 'Verification.html';
+      hideLoading();
+  }, 2000);
 }
