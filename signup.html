@@ -3,190 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mwananchi Credit - Loan Application</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Okoa Loans</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        :root {
-            --primary-color: #1A5F7A;
-            --secondary-color: #159895;
-            --background-color: #F8F9FA;
-            --text-color: #333;
-            --accent-color: #57C5B6;
-            --light-accent: #9BE8D8;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, var(--background-color) 0%, #E9ECEF 100%);
-            line-height: 1.6;
-            color: var(--text-color);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background: #f0f4f8;
         }
 
-        .container {
-            display: flex;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            gap: 40px;
-            flex-grow: 1;
-        }
-
-        .loan-intro {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            color: var(--primary-color);
-        }
-
-        .loan-intro h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            font-weight: 700;
-        }
-
-        .loan-intro p {
-            font-size: 1.1rem;
-            color: var(--secondary-color);
-            max-width: 500px;
-        }
-
-        .registration-container {
-            flex: 1;
-            background-color: white;
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.07);
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .registration-container::before {
-            content: '';
-            position: absolute;
+        .navbar {
+            background: #1a365d;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            z-index: 100;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .header h2 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .header h3 {
-            color: var(--secondary-color);
-            font-weight: 300;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .form-group {
+        .nav-content {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        .form-group label {
-            margin-bottom: 8px;
-            color: var(--primary-color);
-            font-weight: 600;
-            font-size: 0.9em;
-        }
-
-        .form-group input, 
-        .form-group select {
-            padding: 12px;
-            border: 1.5px solid #E0E0E0;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(21, 152, 149, 0.2);
-        }
-
-button {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        .logo {
             color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #63b3ed;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 6rem auto 2rem;
+            padding: 2rem 5%;
+        }
+
+        .hero-section {
+            padding: 4rem 0;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            color: #1a365d;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section h2 {
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-section h3 {
+            color: #4a5568;
+            font-weight: normal;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #63b3ed;
+            box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            padding: 1rem;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
             cursor: pointer;
-            margin-top: 25px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s;
         }
 
         button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 14px rgba(21, 152, 149, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .note {
+            text-align: center;
+            color: #4a5568;
+            margin-top: 1.5rem;
         }
 
         .disclaimer {
             text-align: center;
-            margin-top: 20px;
-            font-size: 0.8em;
-            color: var(--secondary-color);
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 1rem;
         }
 
         .disclaimer a {
-            color: var(--primary-color);
+            color: #2b6cb0;
             text-decoration: none;
         }
 
         footer {
-            background-color: var(--primary-color);
+            background: #1a365d;
             color: white;
             text-align: center;
-            padding: 15px;
+            padding: 1.5rem;
+            margin-top: 4rem;
         }
 
         footer a {
-            color: white;
+            color: #63b3ed;
             text-decoration: none;
-            margin: 0 10px;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .loan-intro, .registration-container {
-                width: 100%;
-            }
-
-            .form-grid {
+        @media (max-width: 968px) {
+            .main-container {
                 grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-section {
+                text-align: center;
+                padding: 2rem 0;
+            }
+
+            .hero-section h1 {
+                font-size: 3rem;
             }
         }
 
@@ -196,7 +193,7 @@ button {
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(26, 54, 93, 0.9);
             display: none;
             justify-content: center;
             align-items: center;
@@ -206,8 +203,8 @@ button {
         .spinner {
             width: 50px;
             height: 50px;
-            border: 4px solid white;
-            border-top: 4px solid var(--primary-color);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -216,11 +213,6 @@ button {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-
-        .hidden {
-            display: none !important;
-            opacity: 0;
-        }
     </style>
 </head>
 <body>
@@ -228,129 +220,91 @@ button {
         <div class="spinner"></div>
     </div>
 
-    <div class="container">
-        <div class="loan-intro">
-            <h1></h1>
-            <p></p>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">Okoa Loans</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="hero-section">
+            <h1>Quick & Easy Loans</h1>
+            <p>Access flexible financing solutions tailored to your needs. Get instant loans up to Ksh. 50,000 directly to your M-PESA, with no CRB checks and no paperwork required.</p>
         </div>
 
-        <div class="registration-container">
-            <div class="header">
-                <h2>Empower Your Financial Journey</h2>
-                <h3>Get Loans From Ksh. 5,000 - 50,000 Directly to MPESA</h3>
-            </div>
+        <div class="form-section">
+            <h2>Find Your Loan Eligibility</h2>
+            <h3>Loans from Ksh. 5,000 - 50,000 directly to M-PESA</h3>
 
             <form id="loanForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="names">Full Name</label>
-                        <input type="text" id="names" placeholder="Enter your full name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="country">County</label>
-                        <select id="country" required>
-                                <option value="" disabled="" selected="">Select County</option>
-                                <option value="kenya">Mombasa</option>
-                                <option value="tanzania">Kwale</option>
-                                <option value="mozambique">Kilifi</option>
-                                <option value="drc">Tana River</option>
-                                <option value="kenya">Lamu</option>
-                                <option value="tanzania">Taita Taveta</option>
-                                <option value="mozambique">Garisa</option>
-                                <option value="drc">Wajir</option>
-                                <option value="kenya">Mandera</option>
-                                <option value="tanzania">Marsabit</option>
-                                <option value="mozambique">Isiolo</option>
-                                <option value="drc">Meru</option>
-                                <option value="lesotho">Tharaka Nithi</option>
-                                <option value="ghana">Embu</option>
-                                <option value="egypt">Kitui</option>
-                                <option value="afghanistan">Machakos</option>
-                                <option value="south_africa">Makueni</option>
-                                <option value="lesotho">Nyandarua</option>
-                                <option value="ghana">Nyeri</option>
-                                <option value="egypt">Kirinyaga</option>
-                                <option value="afghanistan">Muranga</option>
-                                <option value="south_africa">Kiambu</option>
-                                <option value="tanzania">Turkana</option>
-                                <option value="mozambique">West Pokot</option>
-                                <option value="drc">Samburu</option>
-                                <option value="lesotho">Trans Nzoia</option>
-                                <option value="ghana">Uasin Gishu</option>
-                                <option value="egypt">Elgeyo Marakwet</option>
-                                <option value="afghanistan">Nandi</option>
-                                <option value="south_africa">Baringo</option>
-                                <option value="lesotho">Laikipia</option>
-                                <option value="ghana">Nakuru</option>
-                                <option value="egypt">Narok</option>
-                                <option value="afghanistan">Kajiado</option>
-                                <option value="lesotho">Kericho</option>
-                                <option value="ghana">Bomet</option>
-                                <option value="egypt">Kakamega</option>
-                                <option value="afghanistan">Vihiga</option>
-                                <option value="south_africa">Bungoma</option>
-                                <option value="lesotho">Busia</option>
-                                <option value="ghana">Siaya</option>
-                                <option value="egypt">Kisumu</option>
-                                <option value="afghanistan">Homa Bay</option>
-                                <option value="south_africa">Migori</option>
-                                <option value="south_africa">Kisii</option>
-                                <option value="ethiopia">Nyamira</option>
-                                <option value="egypt">Nairobi</option>
-                            </select>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="mpesas">MPESA Phone Number</label>
-                        <input type="tel" id="mpesas" placeholder="Your MPESA number" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="idNumber">National ID Number</label>
-                        <input type="text" id="idNumber" placeholder="Enter your ID number" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="loanType">Gender</label>
-                        <select id="loanType" required>
-                            <option value="" disabled selected>Select Gender</option>
-                            <option value="Female">Female</option>
-                            <option value="Male">Male</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="DOB">Date of Birth</label>
-                        <input id="DOB" type="text" placeholder="DD/MM/YYYY" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="maritalstatus">Marital Status</label>
-                        <select id="maritalstatus" required>
-                            <option value="" disabled selected>Select Marital Status</option>
-                            <option value="Single">Single</option>
-                            <option value="Married">Married</option>
-                            <option value="Divorced">Divorced</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit">Next</button>
+                <input type="text" id="names" placeholder="Your Full Name" required>
+                <select id="country" required>
+                    <option value="" disabled selected>Select County</option>
+                    <option value="mombasa">Mombasa</option>
+                    <option value="kwale">Kwale</option>
+                    <option value="kilifi">Kilifi</option>
+                    <!-- Add other counties as needed -->
+                </select>
+                <input type="tel" id="mpesas" placeholder="M-PESA Phone Number" required>
+                <input type="text" id="idNumber" placeholder="National ID Number" required>
+                <select id="loanType" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="DOB" placeholder="Date of Birth: dd/mm/yy" required>
+                <select id="maritalstatus" required>
+                    <option value="" disabled selected>Marital Status</option>
+                    <option value="single">Single</option>
+                    <option value="married">Married</option>
+                    <option value="divorced">Divorced</option>
+                </select>
+                <button type="submit">Continue Application</button>
             </form>
 
+            <p class="note">✓ No CRB Check ✓ No Guarantors ✓ Instant M-PESA Transfer</p>
             <p class="disclaimer">
-                By proceeding, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+                By continuing, you agree to our <a href="#">Terms & Conditions</a> and
+                <a href="#">Privacy Policy</a>
             </p>
         </div>
     </div>
 
     <footer>
-        <p>© 2024 Mwananchi Credit. Empowering Financial Freedom | <a href="#">Home</a> | <a href="#">Contact</a></p>
+        <p>© 2024 Okoa Loans. All rights reserved. <a href="index.html">Home</a></p>
     </footer>
 
-    <script src="index.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully');
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed');
+                    });
+            });
+        }
+
+        document.getElementById('loanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const loadingOverlay = document.querySelector('.loading-overlay');
+            loadingOverlay.style.display = 'flex';
+            
+            // Simulate form submission
+            setTimeout(() => {
+                loadingOverlay.style.display = 'none';
+                window.location.href = 'next-page.html';
+            }, 2000);
+        });
+    </script>
 </body>
 </html>

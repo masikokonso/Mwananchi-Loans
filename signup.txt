@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
-    <title>Inua Loans</title>
+    <title>Okoa Loans</title>
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="shared.css">
 </head>
@@ -25,7 +25,7 @@
 
     <header>
         <nav class="navbar">
-            <div class="logo">Inua Loans</div>
+            <div class="logo">Okoa Loans</div>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
@@ -95,7 +95,7 @@
     <script src="index.js"></script>
 
     <footer>
-        <p>© 2024 Inua Loans. All rights reserved. <a href="index.html">Home</a></p>
+        <p>© 2024 Okoa Loans. All rights reserved. <a href="index.html">Home</a></p>
     </footer>
 
 
