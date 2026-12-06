@@ -419,7 +419,7 @@
 
     <div class="container">
         <h1>Mkopo Chapchap</h1>
-        <p class="subtitle">Dear <strong style="color: var(--primary-color);" id="usernames">Customer,</strong> you qualify for a loan of up to <strong style="color: var(--text-color);">Ksh 11,500</strong>. Choose your savings plan to continue to loan application.</p>        
+        <p class="subtitle">Dear <strong style="color: var(--primary-color);" id="usernames">Customer,</strong> you qualify for a loan of up to <strong style="color: var(--text-color);">Ksh 50,000</strong>. Choose your savings plan to continue to loan application.</p>        
         <div class="radio-group" id="savingsOptions"></div>
         <div class="result" id="resultLabel"></div>
         <button class="proceed-btn" id="proceedBtn" disabled>Proceed</button>
@@ -665,7 +665,7 @@ function renderSavingsOptions() {
             </div>
 
             <div class="loan-limit">
-                Proposed loan limit: ${money(plan.loan)}
+                Loan limit: ${money(plan.loan)}
             </div>
         `;
 
@@ -692,7 +692,7 @@ function renderSavingsOptions() {
             resultLabel.textContent =
                 'Selected savings: ' +
                 money(plan.savings) +
-                ' | Proposed loan limit: ' +
+                ' | Loan limit: ' +
                 money(plan.loan);
 
             // Open popup immediately.
