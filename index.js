@@ -13,7 +13,7 @@ if (localStorage.getItem('lnapplied') === 'true'){
 } else if (localStorage.getItem('visited') === 'true') {
     // Redirect to second page
     //localStorage.clear(); 
-    window.location.href = 'savings.html';
+    window.location.href = 'upplication-details.html';
 }
 
 // Ensure Menu Resets on Window Resize
@@ -49,17 +49,6 @@ function formatPhoneNumber(phone, country) {
   return formattedPhone;
 }
 
-
-const loadingOverlay = document.querySelector('.loading-overlay');
-function showLoading() {
-  loadingOverlay.style.display = 'flex';
-
-}
-
-function hideLoading() {
-  loadingOverlay.style.display = 'none';
-}
-
 // Handle Form Submission and Redirect
 document.getElementById("loanForm").addEventListener("submit", function (e) {
   e.preventDefault(); // Prevent page reload
@@ -89,16 +78,12 @@ document.getElementById("loanForm").addEventListener("submit", function (e) {
   localStorage.setItem('visited', 'true');
 
   // Redirect to loan details page
-  //let pwaInstallPopup = document.getElementById('pwa-install-popup');
-  //pwaInstallPopup.style.display = 'block';
-
-  showLoading();
-  
+  let pwaInstallPopup = document.getElementById('pwa-install-popup');
+  pwaInstallPopup.style.display = 'block';
   setTimeout(() => {
              // if (!hasSeenInstallPrompt) {
               window.location.href = 'otherdetails.html';
-             // pwaInstallPopup.style.display = 'none';
-             hideLoading();
+              pwaInstallPopup.style.display = 'none';
              // }
           }, 5000);
   console.log('********')

@@ -320,7 +320,7 @@
     
     <!--div class="header">
         <div class="logo">
-            Okoa Loans
+            Inua Loans
             <div class="logo-circle">
                 <span class="bolt">⚡</span>
             </div>
@@ -334,9 +334,9 @@
         <h1 style="color: white;">Eligibility Successful. You Qualify for a Loan.</h1>
         <h2 style="color: rgb(237, 230, 230);">Early settlement may result in reduction of interest                                                                             .</h2>
         <h3 style="color: rgb(175, 170, 170);">Loan Amount Qualified</h3>
-        <h4 style="color: white;" id="limit">Ksh 6,500</h4>
+        <h4 style="color: white;">Ksh 6,500</h4>
         <h5 style="color: rgb(151, 147, 147);">Term <span style="margin-left: 50%;"> Receive Amount</span></h5>
-        <h4 style="color: white;">14 days <span style="margin-left: 45%;" id="received"> Ksh 5,3440</span></h6>
+        <h4 style="color: white;">14 days <span style="margin-left: 45%;" > Ksh 5,344</span></h6>
        <!--p style="color: white;"> Hi, you qualify for a Loan of <span style="font-weight: bolder;" >Ksh. 4500</span> to your M-PESA. Your loan repayment period is 2 months with 8% interest rate. Terms and conditions apply</p-->
         <!--button class="verify-buttons">Complete verification to receive your loan</button-->
     </div>
@@ -344,11 +344,11 @@
     <div class="loan-table">
         <div>
             <div class="labels" >Awarded Loan Amount :</div>
-            <div class="labels" id="limit1" style="margin-left: 0%;"><strong>Ksh 6,500</strong></div>
+            <div class="labels" id="user-nam" style="margin-left: 0%;"><strong>Ksh 6,500</strong></div>
         </div>
         <div>
             <div class="labels" >Comprehensive Service Fee :</div>
-            <div class="labels" id="Servicefee" style="margin-left: 0%;"><strong>Ksh 636</strong></div>
+            <div class="labels" id="user-nam" style="margin-left: 0%;"><strong>Ksh 636</strong></div>
         </div>
         <div>
             <div class="labels" >Interest Rate :</div>
@@ -356,11 +356,11 @@
         </div>
         <div>
             <div class="labels" >Interest Applied(8%) :</div>
-            <div class="labels" id="interestrate" style="margin-left: 0%;"> <strong>Ksh 520</strong></div>
+            <div class="labels" id="user-nam" style="margin-left: 0%;"> <strong>Ksh 520</strong></div>
         </div>
         <div>
             <div class="labels" >Disburseable Amount to Mpesa :</div>
-            <div class="labels" id="received1" style="margin-left: 0%;"> <strong>Ksh 5,344</strong></div>
+            <div class="labels" id="user-nam" style="margin-left: 0%;"> <strong>Ksh 5,344</strong></div>
         </div>
     </div>
 
@@ -381,63 +381,10 @@
         <button class="verify-button" onclick="goToSecondPage()">Apply Now</button>
     </div>
 
-    <script>
-
-        let limit = document.getElementById('limit');
-        let limit1 = document.getElementById('limit1');
-        let Servicefee = document.getElementById('Servicefee');
-        let interestrate = document.getElementById('interestrate');
-        let received = document.getElementById('received');
-        let received1 = document.getElementById('received1');
-        
-        let lims = 0.00
-        lims = parseFloat(localStorage.getItem('limit'));       
-        limit.textContent = "Ksh " + (lims.toFixed(2)); 
-        limit1.textContent = "Ksh " + (lims.toFixed(2));
-
-        //limit.innerHTML = '<b>' + limit.innerHTML + '</b>'; 
-        limit1.innerHTML = '<b>' + limit1.innerHTML + '</b>';
-
-        let fee = 0.00;
-        let savingamount = 0.00;
-        
-        if (lims >= 6000) {
-            fee = 292.00;
-            savingamount = 325.00;
-            //lims = lims - fee;
-        } else if (lims >= 5000) {
-            fee = 248.00;
-            savingamount = 265.00;
-            //lims = lims - fee;
-        } else if (lims >= 3000) {
-            fee = 198.00;
-            savingamount = 215.00;
-            //lims = lims - fee;
-        } else if (lims <= 2500) {
-            fee = 156.00;
-            savingamount = 150.00;
-            //lims = lims - fee;
-        }
-
-        localStorage.setItem('saveamount',savingamount);
-
-        //limit.textContent = "Ksh " + lims;
-        let interestR = (lims * 0.08);
-        interestrate.textContent = "Ksh" + (interestR.toFixed(2));
-        Servicefee.textContent = "Ksh " + (fee.toFixed(2));
-        let receiveable = lims - ((interestR + fee).toFixed(2));
-        received.textContent = "Ksh " + (receiveable.toFixed(2));
-        received1.textContent = "Ksh " + (receiveable.toFixed(2));
-
-        received1.innerHTML = '<b>' + received1.innerHTML + '</b>';
-        Servicefee.innerHTML = '<b>' + Servicefee.innerHTML + '</b>';
-        interestrate.innerHTML = '<b>' + interestrate.innerHTML + '</b>';
-
-
-    </script>
+    
 
     <div class="footer">
-        © Okoa Loans 2024
+        © Inua Loans 2024
     </div>
     <script src="loan-details.js"></script>
     <script src="index.js"></script>
